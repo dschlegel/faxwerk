@@ -1,8 +1,10 @@
 configure_file(ProductInfo.h.in "${CMAKE_CURRENT_BINARY_DIR}/ProductInfo.h" @ONLY)
 
-add_library(faxwerk_core STATIC
+add_library(faxprogramm_core STATIC
     FaxJob.cpp
     FaxJob.h
+    config/LegacyMigration.cpp
+    config/LegacyMigration.h
     config/PasswordStore.cpp
     config/PasswordStore.h
     document/FaxTiff.cpp
@@ -32,11 +34,11 @@ add_library(faxwerk_core STATIC
     transport/SipG711Transport.h
 )
 
-target_include_directories(faxwerk_core PUBLIC
+target_include_directories(faxprogramm_core PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}"
     "${CMAKE_CURRENT_BINARY_DIR}")
 
-target_link_libraries(faxwerk_core
+target_link_libraries(faxprogramm_core
     PUBLIC
         Qt6::Core
         Qt6::Network
@@ -46,14 +48,14 @@ target_link_libraries(faxwerk_core
         SpanDSP::SpanDSP
         TIFF::TIFF)
 
-target_compile_definitions(faxwerk_core PRIVATE
-    FAXWERK_SPANDSP_NEW_API=$<BOOL:${FAXWERK_SPANDSP_NEW_API}>
-    FAXWERK_SPANDSP_LOG_USER_DATA=$<BOOL:${FAXWERK_SPANDSP_LOG_USER_DATA}>
+target_compile_definitions(faxprogramm_core PRIVATE
+    FAXPROGRAMM_SPANDSP_NEW_API=$<BOOL:${FAXPROGRAMM_SPANDSP_NEW_API}>
+    FAXPROGRAMM_SPANDSP_LOG_USER_DATA=$<BOOL:${FAXPROGRAMM_SPANDSP_LOG_USER_DATA}>
     QT_NO_CAST_FROM_ASCII)
 
-if(FAXWERK_HAVE_KEYCHAIN)
-    target_link_libraries(faxwerk_core PRIVATE Qt6Keychain::Qt6Keychain)
-    target_compile_definitions(faxwerk_core PRIVATE FAXWERK_HAVE_KEYCHAIN)
+if(FAXPROGRAMM_HAVE_KEYCHAIN)
+    target_link_libraries(faxprogramm_core PRIVATE Qt6Keychain::Qt6Keychain)
+    target_compile_definitions(faxprogramm_core PRIVATE FAXPROGRAMM_HAVE_KEYCHAIN)
 endif()
 
-faxwerk_set_warnings(faxwerk_core)
+faxprogramm_set_warnings(faxprogramm_core)

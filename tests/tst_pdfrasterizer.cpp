@@ -7,7 +7,7 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
-using namespace faxwerk;
+using namespace faxprogramm;
 
 class TestPdfRasterizer : public QObject
 {

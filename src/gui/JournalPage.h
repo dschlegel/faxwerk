@@ -12,7 +12,7 @@ class QListWidget;
 class QPushButton;
 class QStackedWidget;
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 // Screen C: list of sent faxes with the details of the selected one.
 class JournalPage : public QWidget
@@ -25,7 +25,7 @@ public:
     void selectEntry(const QString &id);
 
 signals:
-    void resendRequested(const faxwerk::gui::JournalEntry &entry);
+    void resendRequested(const faxprogramm::gui::JournalEntry &entry);
     void newFaxRequested();
 
 protected:
@@ -53,4 +53,4 @@ private:
     QPushButton *m_remove = nullptr;
 };
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

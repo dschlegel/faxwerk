@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 // Connects a media transport (e.g. RtpSession) to an audio processor such as
 // the fax modem. Samples are 16 bit linear PCM at 8 kHz.
@@ -19,4 +19,4 @@ public:
     virtual void produceAudio(std::int16_t *samples, int count) = 0;
 };
 
-} // namespace faxwerk
+} // namespace faxprogramm

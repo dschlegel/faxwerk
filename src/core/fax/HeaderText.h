@@ -3,7 +3,7 @@
 #include <QByteArray>
 #include <QString>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 // spandsp draws the page header with a built-in bitmap font laid out like
 // code page 437 (the IBM PC character set). Text passed to
@@ -13,4 +13,4 @@ namespace faxwerk {
 // Characters CP437 cannot represent become '?'. Control characters become spaces.
 QByteArray toFaxHeaderCharset(const QString &text);
 
-} // namespace faxwerk
+} // namespace faxprogramm

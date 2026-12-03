@@ -13,7 +13,7 @@
 #include <cmath>
 #include <iterator>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 void paintLogo(QPainter &painter, const QRectF &rect)
 {
@@ -326,4 +326,4 @@ void setStyleProperty(QWidget *widget, const char *name, const QVariant &value)
     widget->update();
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

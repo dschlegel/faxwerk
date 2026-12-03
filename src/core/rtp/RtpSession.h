@@ -10,7 +10,7 @@
 
 #include <chrono>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 // A minimal RTP (RFC 3550) endpoint for G.711 audio.
 //
@@ -95,4 +95,4 @@ private:
     Statistics m_stats;
 };
 
-} // namespace faxwerk
+} // namespace faxprogramm

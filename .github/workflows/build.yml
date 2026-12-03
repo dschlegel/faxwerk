@@ -1,20 +1,20 @@
-# Builds, tests and packages Faxwerk for Linux, Windows and macOS.
+# Builds, tests and packages FaxProgramm for Linux, Windows and macOS.
 #
 # - Every push and pull request: the packages are attached to the workflow
 #   run as artifacts.
-#     Linux:   Faxwerk-<version>-x86_64.AppImage (+ .zsync)
-#     Windows: Faxwerk-<version>-windows-x64-setup.exe
-#     macOS:   Faxwerk-<version>-macos-arm64.dmg and .pkg (ad-hoc signed /
+#     Linux:   FaxProgramm-<version>-x86_64.AppImage (+ .zsync)
+#     Windows: FaxProgramm-<version>-windows-x64-setup.exe
+#     macOS:   FaxProgramm-<version>-macos-arm64.dmg and .pkg (ad-hoc signed /
 #              unsigned, not notarized)
 # - Tags "v*" (e.g. v0.2.0): additionally a GitHub release with all of them.
 #   The desktop apps offer it as update; the tag must match VERSION in
 #   CMakeLists.txt (see README.md, "Updates and releases").
 #
 # AppImage update information (for AppImageUpdate): the AppImage points at
-# the latest release of dschlegel/faxwerk
-#   gh-releases-zsync|dschlegel|faxwerk|latest|Faxwerk-*-x86_64.AppImage.zsync
+# the latest release of dschlegel/faxprogramm
+#   gh-releases-zsync|dschlegel|faxprogramm|latest|FaxProgramm-*-x86_64.AppImage.zsync
 # (default in scripts/build-appimage.sh). The repository variable
-# FAXWERK_UPDATE_INFORMATION (Settings > Secrets and variables > Actions >
+# FAXPROGRAMM_UPDATE_INFORMATION (Settings > Secrets and variables > Actions >
 # Variables) overrides it; "none" builds without update information.
 name: Build
 
@@ -52,19 +52,19 @@ jobs:
           fi
 
       - name: Build dev container image
-        run: docker build -t faxwerk-dev:latest -f .devcontainer/Dockerfile .devcontainer
+        run: docker build -t faxprogramm-dev:latest -f .devcontainer/Dockerfile .devcontainer
 
       - name: Build and test
         run: scripts/dev.sh test
 
       - name: Build AppImage
         env:
-          FAXWERK_UPDATE_INFORMATION: ${{ vars.FAXWERK_UPDATE_INFORMATION }}
+          FAXPROGRAMM_UPDATE_INFORMATION: ${{ vars.FAXPROGRAMM_UPDATE_INFORMATION }}
         run: scripts/dev.sh appimage
 
       - uses: actions/upload-artifact@v7
         with:
-          name: Faxwerk-linux
+          name: FaxProgramm-linux
           path: out/*
           if-no-files-found: error
 
@@ -107,7 +107,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: Faxwerk-windows
+          name: FaxProgramm-windows
           path: out/*
           if-no-files-found: error
 
@@ -131,7 +131,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: Faxwerk-macos
+          name: FaxProgramm-macos
           path: out/*
           if-no-files-found: error
 
@@ -144,7 +144,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          pattern: Faxwerk-*
+          pattern: FaxProgramm-*
           path: out
           merge-multiple: true
 
@@ -154,5 +154,5 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" out/* \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Faxwerk ${GITHUB_REF_NAME#v}" \
+            --title "FaxProgramm ${GITHUB_REF_NAME#v}" \
             --generate-notes

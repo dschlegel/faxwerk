@@ -1,4 +1,4 @@
-# Development container for Faxwerk (Linux build + tests).
+# Development container for FaxProgramm (Linux build + tests).
 FROM ubuntu:24.04
 
 ARG DEBIAN_FRONTEND=noninteractive
@@ -10,7 +10,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 #   autoconf automake libtool ca-certificates
 #                                       - building upstream spandsp from GitHub
 #   curl                                - downloading linuxdeploy for the AppImage
-#   qtkeychain-qt6-dev                  - passwords in the system keychain (FAXWERK_KEYCHAIN)
+#   qtkeychain-qt6-dev                  - passwords in the system keychain (FAXPROGRAMM_KEYCHAIN)
 # libappimageupdate is built below.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
@@ -20,7 +20,7 @@ RUN apt-get update \
       autoconf automake libtool ca-certificates curl \
  && rm -rf /var/lib/apt/lists/*
 
-# libappimageupdate for the self-update of the AppImage (FAXWERK_APPIMAGEUPDATE).
+# libappimageupdate for the self-update of the AppImage (FAXPROGRAMM_APPIMAGEUPDATE).
 # Not packaged by Ubuntu, so it is built from the AppImageUpdate sources into
 # /usr/local; its CMake build fetches zsync2, libappimage, cpr and curl at the
 # versions pinned by the tag. Unix Makefiles, because libappimage's external

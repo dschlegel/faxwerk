@@ -5,7 +5,7 @@
 #include <QObject>
 #include <QString>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 enum class FaxStatus {
     Success,
@@ -71,16 +71,16 @@ public:
 
 signals:
     void statusChanged(const QString &status);
-    void phaseChanged(faxwerk::FaxPhase phase);
+    void phaseChanged(faxprogramm::FaxPhase phase);
     void negotiated(int bitRate, bool ecm, const QString &remoteIdent);
     void pageTransferred(int pages, int total);
-    void finished(const faxwerk::FaxOutcome &outcome);
+    void finished(const faxprogramm::FaxOutcome &outcome);
     void logMessage(const QString &message);
     // Raw signaling traffic (e.g. SIP datagrams) for diagnostics.
     void protocolTrace(bool outgoing, const QString &peer, const QByteArray &data);
 };
 
-} // namespace faxwerk
+} // namespace faxprogramm
 
-Q_DECLARE_METATYPE(faxwerk::FaxOutcome)
-Q_DECLARE_METATYPE(faxwerk::FaxPhase)
+Q_DECLARE_METATYPE(faxprogramm::FaxOutcome)
+Q_DECLARE_METATYPE(faxprogramm::FaxPhase)

@@ -7,7 +7,7 @@
 
 #include <optional>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 // A parsed WWW-Authenticate / Proxy-Authenticate challenge (RFC 2617, RFC 7616).
 struct DigestChallenge
@@ -68,4 +68,4 @@ private:
     QHash<QString, int> m_nonceCounts;
 };
 
-} // namespace faxwerk
+} // namespace faxprogramm

@@ -3,11 +3,11 @@
 #include "AppImageUpdater.h"
 #include "GitHubReleaseUpdater.h"
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 UpdateService *UpdateService::create(QObject *parent)
 {
-    if (qEnvironmentVariableIsSet("FAXWERK_NO_UPDATE_CHECK"))
+    if (qEnvironmentVariableIsSet("FAXPROGRAMM_NO_UPDATE_CHECK"))
         return nullptr;
 #if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
     if (GitHubReleaseUpdater::isSupported())
@@ -19,4 +19,4 @@ UpdateService *UpdateService::create(QObject *parent)
     return nullptr;
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

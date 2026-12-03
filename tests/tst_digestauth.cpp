@@ -4,7 +4,7 @@
 #include <QCryptographicHash>
 #include <QtTest>
 
-using namespace faxwerk;
+using namespace faxprogramm;
 
 class TestDigestAuth : public QObject
 {

@@ -11,7 +11,7 @@
 
 #include <memory>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 enum class TransportKind {
     SipG711,
@@ -27,7 +27,7 @@ struct FaxJobConfig
     FaxOptions fax;
     PdfRasterizer::Options raster;
     int timeoutSeconds = 900;
-    QString productName = QStringLiteral("Faxwerk");
+    QString productName = QStringLiteral("FaxProgramm");
 };
 
 // Sends one fax: rasterize PDFs -> transport (register, call, T.30, hang up)
@@ -52,12 +52,12 @@ public:
 
 signals:
     void statusChanged(const QString &status);
-    void phaseChanged(faxwerk::FaxPhase phase);
+    void phaseChanged(faxprogramm::FaxPhase phase);
     void negotiated(int bitRate, bool ecm, const QString &remoteIdent);
     void pageTransferred(int pages, int total);
     void logMessage(const QString &message);
     void protocolTrace(bool outgoing, const QString &peer, const QByteArray &data);
-    void finished(const faxwerk::FaxOutcome &outcome);
+    void finished(const faxprogramm::FaxOutcome &outcome);
 
 private:
     void finish(const FaxOutcome &outcome);
@@ -72,4 +72,4 @@ private:
     FaxOutcome m_outcome;
 };
 
-} // namespace faxwerk
+} // namespace faxprogramm

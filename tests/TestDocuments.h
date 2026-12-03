@@ -10,7 +10,7 @@
 #include <QPdfWriter>
 #include <QString>
 
-namespace faxwerk::test {
+namespace faxprogramm::test {
 
 // Writes an A4 PDF with `pages` pages. If landscapeLast is set, the last page
 // is in landscape orientation.
@@ -65,4 +65,4 @@ inline QList<QImage> makeTestFaxPages(int pages, int height = 1100)
     return result;
 }
 
-} // namespace faxwerk::test
+} // namespace faxprogramm::test

@@ -4,7 +4,7 @@
 
 #include <memory>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 namespace {
 
@@ -119,4 +119,4 @@ bool readFaxTiffInfo(const QString &path, FaxTiffInfo *info, QString *error)
     return true;
 }
 
-} // namespace faxwerk
+} // namespace faxprogramm

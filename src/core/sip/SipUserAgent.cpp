@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 namespace {
 
@@ -71,8 +71,8 @@ SipUserAgent::SipUserAgent(const SipAccount &account, QObject *parent)
     , m_account(account)
     , m_digest(account.effectiveAuthUser(), account.password)
 {
-    qRegisterMetaType<faxwerk::AudioEndpointInfo>();
-    qRegisterMetaType<faxwerk::SipUserAgent::Failure>();
+    qRegisterMetaType<faxprogramm::AudioEndpointInfo>();
+    qRegisterMetaType<faxprogramm::SipUserAgent::Failure>();
     m_uptime.start();
     m_refreshTimer.setSingleShot(true);
     connect(&m_refreshTimer, &QTimer::timeout, this, [this] {
@@ -1039,4 +1039,4 @@ void SipUserAgent::handleRequest(const SipMessage &request, const QHostAddress &
     }
 }
 
-} // namespace faxwerk
+} // namespace faxprogramm

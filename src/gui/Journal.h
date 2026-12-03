@@ -8,7 +8,7 @@
 #include <QObject>
 #include <QStringList>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 // One send attempt, as shown in the "Gesendet" list.
 struct JournalEntry
@@ -71,4 +71,4 @@ private:
     QList<JournalEntry> m_entries;
 };
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

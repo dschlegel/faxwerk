@@ -9,7 +9,7 @@
 
 #include <spandsp.h>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 namespace {
 
@@ -25,7 +25,7 @@ FaxEngine *engineFrom(void *userData)
 
 // --- spandsp callbacks; the signatures differ between API generations -------
 
-#if FAXWERK_SPANDSP_NEW_API
+#if FAXPROGRAMM_SPANDSP_NEW_API
 int phaseBHandler(void *userData, int result)
 {
     engineFrom(userData)->handlePhaseB(result);
@@ -61,7 +61,7 @@ void phaseEHandler(t30_state_t *, void *userData, int completionCode)
 }
 #endif
 
-#if FAXWERK_SPANDSP_LOG_USER_DATA
+#if FAXPROGRAMM_SPANDSP_LOG_USER_DATA
 void logHandler(void *userData, int level, const char *text)
 {
     engineFrom(userData)->handleLog(level, text);
@@ -132,7 +132,7 @@ FaxEngine::FaxEngine(Role role, bool callingParty, const FaxOptions &options, QO
     , m_callingParty(callingParty)
     , m_options(options)
 {
-    qRegisterMetaType<faxwerk::FaxResult>();
+    qRegisterMetaType<faxprogramm::FaxResult>();
 }
 
 FaxEngine::~FaxEngine()
@@ -273,4 +273,4 @@ void FaxEngine::handleLog(int, const char *text)
     emit logMessage(message);
 }
 
-} // namespace faxwerk
+} // namespace faxprogramm

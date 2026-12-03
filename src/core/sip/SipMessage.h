@@ -8,7 +8,7 @@
 
 #include <optional>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 // A SIP request or response (RFC 3261, section 7).
 //
@@ -128,4 +128,4 @@ QString generateCallId(const QString &host);
 QString defaultReasonPhrase(int statusCode);
 
 } // namespace sip
-} // namespace faxwerk
+} // namespace faxprogramm

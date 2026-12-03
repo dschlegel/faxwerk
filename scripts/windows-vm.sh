@@ -16,24 +16,24 @@
 #   status   container state and setup progress
 #   stop     shut the VM down
 #
-# The screen of the VM is at http://127.0.0.1:8006 (user faxwerk, password
-# faxwerk); install and try the installer there.
+# The screen of the VM is at http://127.0.0.1:8006 (user faxprogramm, password
+# faxprogramm); install and try the installer there.
 #
 # Environment:
-#   FAXWERK_WINVM_DIR  disk, SSH key and setup files
-#                      (default: ~/.local/share/faxwerk-windows-vm)
+#   FAXPROGRAMM_WINVM_DIR  disk, SSH key and setup files
+#                      (default: ~/.local/share/faxprogramm-windows-vm)
 #   WINVM_RAM, WINVM_CPUS, WINVM_DISK  VM size (default: 8G, 8, 96G)
 #   DOCKER             container engine (default: docker)
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VM_DIR="${FAXWERK_WINVM_DIR:-$HOME/.local/share/faxwerk-windows-vm}"
+VM_DIR="${FAXPROGRAMM_WINVM_DIR:-$HOME/.local/share/faxprogramm-windows-vm}"
 DOCKER="${DOCKER:-docker}"
-NAME=faxwerk-windows
+NAME=faxprogramm-windows
 IMAGE=docker.io/dockurr/windows:latest
 SSH_PORT=2222
 WEB_PORT=8006
-USER_NAME=faxwerk
+USER_NAME=faxprogramm
 KEY="$VM_DIR/ssh/id_ed25519"
 COMMON_OPTS=(-i "$KEY" -o BatchMode=yes -o ConnectTimeout=5
              -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
@@ -58,7 +58,7 @@ cmd_up() {
     # Setup; only affects files created afterwards.
     chattr +C "$VM_DIR/storage" 2>/dev/null || true
     if [ ! -f "$KEY" ]; then
-        ssh-keygen -q -t ed25519 -N '' -C faxwerk-windows-vm -f "$KEY"
+        ssh-keygen -q -t ed25519 -N '' -C faxprogramm-windows-vm -f "$KEY"
     fi
     cp "$REPO_DIR/scripts/windows-vm/install.bat" "$REPO_DIR/scripts/windows-vm/setup.ps1" "$VM_DIR/oem/"
     cp "$KEY.pub" "$VM_DIR/oem/authorized_keys"
@@ -99,7 +99,7 @@ cmd_build() {
     fi
     # Snapshot of the working tree as a commit, including uncommitted and new
     # files (not ignored ones), built in a temporary index.
-    local rev tree version bundle="$VM_DIR/faxwerk.bundle" index="$VM_DIR/snapshot.index"
+    local rev tree version bundle="$VM_DIR/faxprogramm.bundle" index="$VM_DIR/snapshot.index"
     rm -f "$index"
     GIT_INDEX_FILE="$index" git -C "$REPO_DIR" read-tree HEAD
     GIT_INDEX_FILE="$index" git -C "$REPO_DIR" add -A
@@ -107,23 +107,23 @@ cmd_build() {
     rm -f "$index"
     rev="$(git -C "$REPO_DIR" commit-tree "$tree" -p HEAD -m 'windows-vm build snapshot')"
     version="$(git -C "$REPO_DIR" describe --tags --always --dirty)"
-    git -C "$REPO_DIR" update-ref refs/faxwerk-winvm/build "$rev"
-    git -C "$REPO_DIR" bundle create -q "$bundle" refs/faxwerk-winvm/build
-    git -C "$REPO_DIR" update-ref -d refs/faxwerk-winvm/build
-    scp -q "${SCP_OPTS[@]}" "$bundle" "$USER_NAME@127.0.0.1:faxwerk.bundle"
+    git -C "$REPO_DIR" update-ref refs/faxprogramm-winvm/build "$rev"
+    git -C "$REPO_DIR" bundle create -q "$bundle" refs/faxprogramm-winvm/build
+    git -C "$REPO_DIR" update-ref -d refs/faxprogramm-winvm/build
+    scp -q "${SCP_OPTS[@]}" "$bundle" "$USER_NAME@127.0.0.1:faxprogramm.bundle"
 
     vm_ssh "$MSYS_BASH" <<EOF
 set -euo pipefail
-mkdir -p /c/faxwerk && cd /c/faxwerk
+mkdir -p /c/faxprogramm && cd /c/faxprogramm
 [ -d .git ] || git init -q
-git fetch -q "/c/Users/$USER_NAME/faxwerk.bundle" refs/faxwerk-winvm/build
+git fetch -q "/c/Users/$USER_NAME/faxprogramm.bundle" refs/faxprogramm-winvm/build
 git checkout -q -f FETCH_HEAD
 git clean -fdxq -e build
-FAXWERK_VERSION='${version#v}' SKIP_TESTS='${SKIP_TESTS:-0}' scripts/package-windows.sh
+FAXPROGRAMM_VERSION='${version#v}' SKIP_TESTS='${SKIP_TESTS:-0}' scripts/package-windows.sh
 EOF
 
     mkdir -p "$REPO_DIR/out/windows"
-    vm_ssh "$MSYS_BASH" <<<'cd /c/faxwerk/out && tar cf - *.exe' | tar xf - -C "$REPO_DIR/out/windows"
+    vm_ssh "$MSYS_BASH" <<<'cd /c/faxprogramm/out && tar cf - *.exe' | tar xf - -C "$REPO_DIR/out/windows"
     ls -l "$REPO_DIR/out/windows"
 }
 

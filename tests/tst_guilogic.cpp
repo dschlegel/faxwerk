@@ -10,8 +10,8 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
-using namespace faxwerk;
-using namespace faxwerk::gui;
+using namespace faxprogramm;
+using namespace faxprogramm::gui;
 
 namespace {
 
@@ -166,7 +166,7 @@ void TestGuiLogic::themedStyleSheet()
 void TestGuiLogic::colorFile()
 {
     // The shipped colors.ini names every role in every section.
-    QFile file(QStringLiteral(":/faxwerk/colors.ini"));
+    QFile file(QStringLiteral(":/faxprogramm/colors.ini"));
     QVERIFY(file.open(QIODevice::ReadOnly));
     const QStringList errors = gui::checkColorFile(QString::fromUtf8(file.readAll()));
     QVERIFY2(errors.isEmpty(), qPrintable(errors.join(QLatin1Char('\n'))));
@@ -277,12 +277,12 @@ void TestGuiLogic::recentRecipients()
 void TestGuiLogic::settingsRoundtrip()
 {
     QTemporaryDir dir;
-    const QString path = dir.filePath(QStringLiteral("faxwerk.ini"));
+    const QString path = dir.filePath(QStringLiteral("faxprogramm.ini"));
 
     AppSettings settings;
     Location freiburg = AppSettings::newLocation(QStringLiteral("Freiburg"));
     freiburg.server = QStringLiteral("192.168.10.1");
-    freiburg.user = QStringLiteral("faxwerk620");
+    freiburg.user = QStringLiteral("faxprogramm620");
     freiburg.password = QStringLiteral("eins");
     freiburg.ident = QStringLiteral("+49 761 1234567");
     freiburg.header = QStringLiteral("Praxis Freiburg");
@@ -291,7 +291,7 @@ void TestGuiLogic::settingsRoundtrip()
     Location offenburg = AppSettings::newLocation(QStringLiteral("Offenburg"));
     offenburg.server = QStringLiteral("192.168.20.1");
     offenburg.port = 5070;
-    offenburg.user = QStringLiteral("faxwerk621");
+    offenburg.user = QStringLiteral("faxprogramm621");
     offenburg.password = QStringLiteral("zwei");
     settings.locations = {freiburg, offenburg};
     settings.autoSelect = false;
@@ -324,18 +324,18 @@ void TestGuiLogic::settingsRoundtrip()
 
     // The command line tool reads the first location from [sip] and [fax].
     QCOMPARE(ini.value(QStringLiteral("sip/server")).toString(), QStringLiteral("192.168.10.1"));
-    QCOMPARE(ini.value(QStringLiteral("sip/user")).toString(), QStringLiteral("faxwerk620"));
+    QCOMPARE(ini.value(QStringLiteral("sip/user")).toString(), QStringLiteral("faxprogramm620"));
     QCOMPARE(ini.value(QStringLiteral("fax/ident")).toString(), QStringLiteral("+49 761 1234567"));
 }
 
 void TestGuiLogic::settingsFromCommandLineConfig()
 {
     QTemporaryDir dir;
-    const QString path = dir.filePath(QStringLiteral("faxwerk.ini"));
+    const QString path = dir.filePath(QStringLiteral("faxprogramm.ini"));
     {
         QSettings ini(path, QSettings::IniFormat);
         ini.setValue(QStringLiteral("sip/server"), QStringLiteral("fritz.box"));
-        ini.setValue(QStringLiteral("sip/user"), QStringLiteral("faxwerk620"));
+        ini.setValue(QStringLiteral("sip/user"), QStringLiteral("faxprogramm620"));
         ini.setValue(QStringLiteral("sip/password"), QStringLiteral("geheim"));
         ini.setValue(QStringLiteral("fax/header"), QStringLiteral("Example Ltd."));
     }
@@ -343,7 +343,7 @@ void TestGuiLogic::settingsFromCommandLineConfig()
     const AppSettings loaded = AppSettings::load(ini, nullptr);
     QCOMPARE(loaded.locations.size(), 1);
     QCOMPARE(loaded.locations.first().server, QStringLiteral("fritz.box"));
-    QCOMPARE(loaded.locations.first().user, QStringLiteral("faxwerk620"));
+    QCOMPARE(loaded.locations.first().user, QStringLiteral("faxprogramm620"));
     QCOMPARE(loaded.locations.first().header, QStringLiteral("Example Ltd."));
     QVERIFY(!loaded.locations.first().id.isEmpty());
     QVERIFY(loaded.autoSelect);
@@ -354,16 +354,16 @@ void TestGuiLogic::settingsFromCommandLineConfig()
 void TestGuiLogic::passwordsInKeychain()
 {
     QTemporaryDir dir;
-    const QString path = dir.filePath(QStringLiteral("faxwerk.ini"));
+    const QString path = dir.filePath(QStringLiteral("faxprogramm.ini"));
     FakePasswordStore store;
 
     AppSettings settings;
     Location freiburg = AppSettings::newLocation(QStringLiteral("Freiburg"));
-    freiburg.user = QStringLiteral("faxwerk620");
+    freiburg.user = QStringLiteral("faxprogramm620");
     freiburg.password = QStringLiteral("eins");
     freiburg.phonebookPassword = QStringLiteral("drei");
     Location offenburg = AppSettings::newLocation(QStringLiteral("Offenburg"));
-    offenburg.user = QStringLiteral("faxwerk621");
+    offenburg.user = QStringLiteral("faxprogramm621");
     offenburg.password = QStringLiteral("zwei");
     settings.locations = {freiburg, offenburg};
     {
@@ -410,10 +410,10 @@ void TestGuiLogic::passwordsInKeychain()
 void TestGuiLogic::passwordsMoveIntoKeychain()
 {
     QTemporaryDir dir;
-    const QString path = dir.filePath(QStringLiteral("faxwerk.ini"));
+    const QString path = dir.filePath(QStringLiteral("faxprogramm.ini"));
     AppSettings settings;
     Location location = AppSettings::newLocation(QStringLiteral("Freiburg"));
-    location.user = QStringLiteral("faxwerk620");
+    location.user = QStringLiteral("faxprogramm620");
     location.password = QStringLiteral("eins");
     settings.locations = {location};
     {
@@ -436,12 +436,12 @@ void TestGuiLogic::passwordsMoveIntoKeychain()
 void TestGuiLogic::passwordsWithoutKeychain()
 {
     QTemporaryDir dir;
-    const QString path = dir.filePath(QStringLiteral("faxwerk.ini"));
+    const QString path = dir.filePath(QStringLiteral("faxprogramm.ini"));
     FakePasswordStore store;
     store.available = false;
     AppSettings settings;
     Location location = AppSettings::newLocation(QStringLiteral("Freiburg"));
-    location.user = QStringLiteral("faxwerk620");
+    location.user = QStringLiteral("faxprogramm620");
     location.password = QStringLiteral("eins");
     location.phonebookPassword = QStringLiteral("drei");
     settings.locations = {location};
@@ -499,16 +499,16 @@ static QString assetJson(const QString &name, const QString &digest = QString())
 void TestGuiLogic::releaseParse()
 {
     const QStringList suffixes = {QStringLiteral("-macos-arm64.pkg"), QStringLiteral("-macos-arm64.dmg")};
-    const QString assets = assetJson(QStringLiteral("Faxwerk-0.2.0-macos-arm64.dmg")) + QLatin1Char(',')
-        + assetJson(QStringLiteral("Faxwerk-0.2.0-windows-x64-setup.exe")) + QLatin1Char(',')
-        + assetJson(QStringLiteral("Faxwerk-0.2.0-macos-arm64.pkg"), QStringLiteral("sha256:ABCDEF01"));
+    const QString assets = assetJson(QStringLiteral("FaxProgramm-0.2.0-macos-arm64.dmg")) + QLatin1Char(',')
+        + assetJson(QStringLiteral("FaxProgramm-0.2.0-windows-x64-setup.exe")) + QLatin1Char(',')
+        + assetJson(QStringLiteral("FaxProgramm-0.2.0-macos-arm64.pkg"), QStringLiteral("sha256:ABCDEF01"));
     QString error;
     const auto release = GitHubReleaseUpdater::parseRelease(releaseJson(QStringLiteral("v0.2.0"), assets), suffixes,
                                                             &error);
     QVERIFY2(release.has_value(), qPrintable(error));
     QCOMPARE(release->version, QStringLiteral("0.2.0"));
     // The .pkg is preferred even though the .dmg comes first.
-    QCOMPARE(release->asset.name, QStringLiteral("Faxwerk-0.2.0-macos-arm64.pkg"));
+    QCOMPARE(release->asset.name, QStringLiteral("FaxProgramm-0.2.0-macos-arm64.pkg"));
     QCOMPARE(release->asset.size, qint64(1234));
     QCOMPARE(release->asset.sha256, QByteArray("abcdef01"));
     QCOMPARE(release->asset.url.host(), QStringLiteral("github.com"));
@@ -516,21 +516,21 @@ void TestGuiLogic::releaseParse()
     const auto windows = GitHubReleaseUpdater::parseRelease(releaseJson(QStringLiteral("v0.2.0"), assets),
                                                             {QStringLiteral("-windows-x64-setup.exe")});
     QVERIFY(windows.has_value());
-    QCOMPARE(windows->asset.name, QStringLiteral("Faxwerk-0.2.0-windows-x64-setup.exe"));
+    QCOMPARE(windows->asset.name, QStringLiteral("FaxProgramm-0.2.0-windows-x64-setup.exe"));
     QVERIFY(windows->asset.sha256.isEmpty());
 }
 
 void TestGuiLogic::releaseParseRejects_data()
 {
     QTest::addColumn<QByteArray>("json");
-    const QString pkg = assetJson(QStringLiteral("Faxwerk-0.2.0-macos-arm64.pkg"));
+    const QString pkg = assetJson(QStringLiteral("FaxProgramm-0.2.0-macos-arm64.pkg"));
     QTest::newRow("not json") << QByteArray("<html>");
     QTest::newRow("no matching asset")
-        << releaseJson(QStringLiteral("v0.2.0"), assetJson(QStringLiteral("Faxwerk-0.2.0-x86_64.AppImage")));
+        << releaseJson(QStringLiteral("v0.2.0"), assetJson(QStringLiteral("FaxProgramm-0.2.0-x86_64.AppImage")));
     QTest::newRow("no version") << releaseJson(QStringLiteral("nightly"), pkg);
     QTest::newRow("prerelease") << releaseJson(QStringLiteral("v0.2.0"), pkg, true);
     QTest::newRow("plain http") << releaseJson(QStringLiteral("v0.2.0"),
-                                               QStringLiteral(R"({"name": "Faxwerk-0.2.0-macos-arm64.pkg",
+                                               QStringLiteral(R"({"name": "FaxProgramm-0.2.0-macos-arm64.pkg",
                                                    "browser_download_url": "http://example.org/x.pkg"})"));
 }
 

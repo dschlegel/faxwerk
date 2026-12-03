@@ -1,14 +1,16 @@
 #include "config/PasswordStore.h"
 
+#include "config/LegacyMigration.h"
+
 #include "ProductInfo.h"
 
-#ifdef FAXWERK_HAVE_KEYCHAIN
+#ifdef FAXPROGRAMM_HAVE_KEYCHAIN
 #include <QEventLoop>
 
 #include <qt6keychain/keychain.h>
 #endif
 
-namespace faxwerk {
+namespace faxprogramm {
 
 QString PasswordStore::sipKey(const QString &locationId)
 {
@@ -20,7 +22,7 @@ QString PasswordStore::phonebookKey(const QString &locationId)
     return locationId + QStringLiteral("/phonebook");
 }
 
-#ifdef FAXWERK_HAVE_KEYCHAIN
+#ifdef FAXPROGRAMM_HAVE_KEYCHAIN
 
 namespace {
 
@@ -54,11 +56,24 @@ class KeychainPasswordStore : public PasswordStore
 public:
     Result read(const QString &key, QString *password, QString *error) override
     {
-        QKeychain::ReadPasswordJob job(service());
-        job.setKey(key);
-        const Result result = run(job, error);
+        QString value;
+        Result result = readFrom(service(), key, &value, error);
+        if (result == Result::NotFound && service() != legacyService()) {
+            // Entries saved before the rename from "Faxwerk": move them over.
+            QString legacyError;
+            if (readFrom(legacyService(), key, &value, &legacyError) == Result::Ok) {
+                result = Result::Ok;
+                if (error)
+                    error->clear();
+                if (write(key, value, nullptr) == Result::Ok) {
+                    QKeychain::DeletePasswordJob job(legacyService());
+                    job.setKey(key);
+                    run(job, nullptr);
+                }
+            }
+        }
         if (password)
-            *password = result == Result::Ok ? job.textData() : QString();
+            *password = result == Result::Ok ? value : QString();
         return result;
     }
 
@@ -78,7 +93,17 @@ public:
     }
 
 private:
-    static QString service() { return QStringLiteral(FAXWERK_PRODUCT_NAME); }
+    static QString service() { return QStringLiteral(FAXPROGRAMM_PRODUCT_NAME); }
+    static QString legacyService() { return QString::fromLatin1(kLegacyProductName); }
+
+    static Result readFrom(const QString &serviceName, const QString &key, QString *password, QString *error)
+    {
+        QKeychain::ReadPasswordJob job(serviceName);
+        job.setKey(key);
+        const Result result = run(job, error);
+        *password = result == Result::Ok ? job.textData() : QString();
+        return result;
+    }
 };
 
 } // namespace
@@ -97,4 +122,4 @@ std::unique_ptr<PasswordStore> PasswordStore::createSystem()
 
 #endif
 
-} // namespace faxwerk
+} // namespace faxprogramm

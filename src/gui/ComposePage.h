@@ -22,7 +22,7 @@ class QPushButton;
 class QToolButton;
 class QVBoxLayout;
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 // What the user wants to send.
 struct SendRequest
@@ -67,7 +67,7 @@ public:
     void focusRecipient();
 
 signals:
-    void sendRequested(const faxwerk::gui::SendRequest &request);
+    void sendRequested(const faxprogramm::gui::SendRequest &request);
     void settingsRequested();
     void locationChanged(const QString &locationId);
     void saveContactRequested(const QString &name, const QString &number);
@@ -119,4 +119,4 @@ private:
     QHBoxLayout *m_footerLayout = nullptr;
 };
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

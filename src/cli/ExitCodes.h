@@ -2,7 +2,7 @@
 
 #include "transport/FaxTransport.h"
 
-namespace faxwerk::cli {
+namespace faxprogramm::cli {
 
 // Process exit codes, one per error class (documented in README.md).
 enum ExitCode : int {
@@ -37,4 +37,4 @@ inline int exitCodeFor(FaxStatus status)
     return kExitInternal;
 }
 
-} // namespace faxwerk::cli
+} // namespace faxprogramm::cli

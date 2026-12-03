@@ -2,7 +2,7 @@
 
 #include <QLocale>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 OutcomeText describeOutcome(FaxStatus status, int sipStatus, int pagesTransferred, int pages)
 {
@@ -129,4 +129,4 @@ QString contactCountText(qsizetype contacts)
     return contacts == 1 ? QStringLiteral("1 Nummer") : QStringLiteral("%1 Nummern").arg(contacts);
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

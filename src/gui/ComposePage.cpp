@@ -29,7 +29,7 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 namespace {
 
@@ -643,4 +643,4 @@ void ComposePage::resizeEvent(QResizeEvent *event)
     QWidget::resizeEvent(event);
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

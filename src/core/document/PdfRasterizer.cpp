@@ -10,7 +10,7 @@
 #include <cmath>
 #include <vector>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 namespace {
 
@@ -169,4 +169,4 @@ QImage PdfRasterizer::toFaxBitmap(const QImage &greyInput) const
     return mono;
 }
 
-} // namespace faxwerk
+} // namespace faxprogramm

@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Builds Faxwerk.app for macOS and packages it as a disk image and as an
+# Builds FaxProgramm.app for macOS and packages it as a disk image and as an
 # installer package. Needs Homebrew and the Xcode command line tools:
 #
 #   brew install qt qtkeychain libtiff jpeg-turbo autoconf automake libtool ninja pkgconf cmake
 #
 # Output in out/:
-#   Faxwerk-<version>-macos-<arch>.dmg   app to drag to /Applications
-#   Faxwerk-<version>-macos-<arch>.pkg   installer that puts the app into /Applications
+#   FaxProgramm-<version>-macos-<arch>.dmg   app to drag to /Applications
+#   FaxProgramm-<version>-macos-<arch>.pkg   installer that puts the app into /Applications
 #                                        and the command line tool into /usr/local/bin
-# and build/macos/dist/Faxwerk.app, which can also be copied to /Applications
+# and build/macos/dist/FaxProgramm.app, which can also be copied to /Applications
 # directly.
 #
 # Without an Apple Developer ID the app is only signed ad hoc (required on
@@ -16,7 +16,7 @@
 # see README.md, "Installing on macOS".
 #
 # Environment:
-#   FAXWERK_VERSION  version in the file name (default: git describe)
+#   FAXPROGRAMM_VERSION  version in the file name (default: git describe)
 #   SKIP_TESTS=1     do not run ctest
 #   QT_PREFIX        Qt installation (default: brew --prefix qt)
 #   OUT_DIR          output directory (default: out/)
@@ -35,7 +35,7 @@ TIFF_PREFIX="$(brew --prefix libtiff)"
 KEYCHAIN_PREFIX="$(brew --prefix qtkeychain)"
 ARCH="$(uname -m)"
 
-VERSION="${FAXWERK_VERSION:-$(git -C "$REPO_DIR" describe --tags --always --dirty 2>/dev/null || echo dev)}"
+VERSION="${FAXPROGRAMM_VERSION:-$(git -C "$REPO_DIR" describe --tags --always --dirty 2>/dev/null || echo dev)}"
 VERSION="${VERSION#v}"
 
 # --- Build and test ------------------------------------------------------------------
@@ -44,7 +44,7 @@ VERSION="${VERSION#v}"
 cmake -S "$REPO_DIR" -B "$WORK/build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_PREFIX_PATH="$QT_PREFIX;$TIFF_PREFIX;$KEYCHAIN_PREFIX;$SPANDSP_PREFIX" \
-    -DFAXWERK_KEYCHAIN=ON
+    -DFAXPROGRAMM_KEYCHAIN=ON
 cmake --build "$WORK/build"
 if [ "${SKIP_TESTS:-0}" != "1" ]; then
     ctest --test-dir "$WORK/build" --output-on-failure
@@ -59,14 +59,14 @@ mkdir -p "$DIST"
 cp -R "$APP_SRC" "$APP"
 
 # The command line tool lives in the bundle too, so that it uses the bundled
-# libraries. Contents/MacOS is no option: "faxwerk" and "Faxwerk" are the same
+# libraries. Contents/MacOS is no option: "faxprogramm" and "FaxProgramm" are the same
 # name on the usual case-insensitive file system.
 mkdir -p "$APP/Contents/Helpers"
-cp "$WORK/build/src/cli/faxwerk" "$APP/Contents/Helpers/faxwerk"
+cp "$WORK/build/src/cli/faxprogramm" "$APP/Contents/Helpers/faxprogramm"
 
 # Copies Qt and the other libraries (spandsp, libtiff, ...) into the bundle.
 "$QT_PREFIX/bin/macdeployqt" "$APP" \
-    -executable="$APP/Contents/Helpers/faxwerk" \
+    -executable="$APP/Contents/Helpers/faxprogramm" \
     -always-overwrite
 
 # macdeployqt misses libraries that other non-Qt libraries load through
@@ -89,7 +89,7 @@ dependencies() {
 }
 
 # macdeployqt copies some plugins without the Qt frameworks they need (the
-# virtual keyboard, the SVG icon engine). Faxwerk uses neither: drop plugins
+# virtual keyboard, the SVG icon engine). FaxProgramm uses neither: drop plugins
 # whose frameworks are not in the bundle, as Qt couldn't load them anyway.
 drop_incomplete_plugins() {
     local plugin dep
@@ -163,7 +163,7 @@ echo "App: $APP"
 
 # --- Disk image ------------------------------------------------------------------------
 mkdir -p "$OUT_DIR"
-DMG="$OUT_DIR/Faxwerk-$VERSION-macos-$ARCH.dmg"
+DMG="$OUT_DIR/FaxProgramm-$VERSION-macos-$ARCH.dmg"
 STAGE="$WORK/dmg"
 rm -rf "$STAGE" "$DMG"
 mkdir -p "$STAGE"
@@ -178,7 +178,7 @@ echo "Disk image: $DMG"
 # quarantine flag, so after the package itself is allowed once the app starts
 # directly. Not relocatable: the installer must not look for another copy of
 # the app elsewhere and update that one instead.
-PKG="$OUT_DIR/Faxwerk-$VERSION-macos-$ARCH.pkg"
+PKG="$OUT_DIR/FaxProgramm-$VERSION-macos-$ARCH.pkg"
 PKG_ROOT="$WORK/pkgroot"
 PKG_WORK="$WORK/pkg"
 BUNDLE_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist")"
@@ -190,7 +190,7 @@ mkdir -p "$PKG_ROOT" "$PKG_WORK"
 ditto "$APP" "$PKG_ROOT/$APP_NAME"
 pkgbuild --analyze --root "$PKG_ROOT" "$PKG_WORK/component.plist"
 /usr/libexec/PlistBuddy -c 'Set :0:BundleIsRelocatable false' "$PKG_WORK/component.plist"
-# postinstall: the command line tool as /usr/local/bin/faxwerk. A small
+# postinstall: the command line tool as /usr/local/bin/faxprogramm. A small
 # script rather than a symlink, so that the tool keeps finding the bundle's
 # Qt plugins through its real path. A file there that is not ours stays.
 mkdir -p "$PKG_WORK/scripts"
@@ -198,8 +198,8 @@ cat > "$PKG_WORK/scripts/postinstall" <<'POSTINSTALL'
 #!/bin/sh
 # $3: target volume
 BIN_DIR="${3%/}/usr/local/bin"
-TOOL="$BIN_DIR/faxwerk"
-MARKER="# Faxwerk command line tool, installed by the Faxwerk package"
+TOOL="$BIN_DIR/faxprogramm"
+MARKER="# FaxProgramm command line tool, installed by the FaxProgramm package"
 mkdir -p "$BIN_DIR" || exit 0
 if [ -e "$TOOL" ] || [ -L "$TOOL" ]; then
     grep -q "$MARKER" "$TOOL" 2>/dev/null || exit 0
@@ -208,7 +208,7 @@ fi
 cat > "$TOOL" <<EOF
 #!/bin/sh
 $MARKER
-exec "/Applications/@APP_NAME@/Contents/Helpers/faxwerk" "\$@"
+exec "/Applications/@APP_NAME@/Contents/Helpers/faxprogramm" "\$@"
 EOF
 chmod 755 "$TOOL"
 exit 0
@@ -222,13 +222,13 @@ pkgbuild \
     --install-location /Applications \
     --identifier "$BUNDLE_ID" \
     --version "$PKG_VERSION" \
-    "$PKG_WORK/Faxwerk-component.pkg"
+    "$PKG_WORK/FaxProgramm-component.pkg"
 sign_args=()
 if [ -n "${PKG_SIGN_IDENTITY:-}" ]; then
     sign_args=(--sign "$PKG_SIGN_IDENTITY")
 fi
 productbuild \
-    --package "$PKG_WORK/Faxwerk-component.pkg" \
+    --package "$PKG_WORK/FaxProgramm-component.pkg" \
     --identifier "$BUNDLE_ID.pkg" \
     --version "$PKG_VERSION" \
     "${sign_args[@]+"${sign_args[@]}"}" \

@@ -10,7 +10,7 @@
 #include <QObject>
 #include <QString>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 // A name with one number from a FRITZ!Box phonebook. A person with several
 // numbers there becomes several contacts.
@@ -99,4 +99,4 @@ private:
     QHash<QString, Phonebook> m_phonebooks;
 };
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

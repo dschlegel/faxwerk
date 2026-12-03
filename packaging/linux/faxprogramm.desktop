@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=Faxwerk
+Name=FaxProgramm
 GenericName=Fax senden
 Comment=PDF-Dokumente als Fax über den Router senden
-Exec=faxwerk-gui %F
-Icon=faxwerk
+Exec=faxprogramm-gui %F
+Icon=faxprogramm
 Terminal=false
 Categories=Office;Network;
 MimeType=application/pdf;

@@ -5,7 +5,7 @@
 #include <QDateTime>
 #include <QString>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 enum class Severity { Ok, Warning, Failure };
 
@@ -35,4 +35,4 @@ QString formatDuration(qint64 ms);
 QString pagesText(int pages);
 QString contactCountText(qsizetype contacts);
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

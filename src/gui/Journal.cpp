@@ -10,7 +10,7 @@
 #include <QStandardPaths>
 #include <QUuid>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 namespace {
 
@@ -186,4 +186,4 @@ QList<Recipient> Journal::recentRecipients(int max) const
     return result;
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

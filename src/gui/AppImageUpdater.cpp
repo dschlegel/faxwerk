@@ -9,7 +9,7 @@
 #include <QThread>
 #include <QTimer>
 
-#ifdef FAXWERK_HAVE_APPIMAGEUPDATE
+#ifdef FAXPROGRAMM_HAVE_APPIMAGEUPDATE
 #include <appimage/update.h>
 
 #include <exception>
@@ -22,9 +22,9 @@ class Updater
 } // namespace appimage::update
 #endif
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
-#ifdef FAXWERK_HAVE_APPIMAGEUPDATE
+#ifdef FAXPROGRAMM_HAVE_APPIMAGEUPDATE
 
 using appimage::update::Updater;
 
@@ -60,7 +60,7 @@ AppImageUpdater::AppImageUpdater(QObject *parent)
 
 AppImageUpdater::~AppImageUpdater()
 {
-#ifdef FAXWERK_HAVE_APPIMAGEUPDATE
+#ifdef FAXPROGRAMM_HAVE_APPIMAGEUPDATE
     // libappimageupdate cannot stop a running download, and its worker thread
     // uses the Updater object: leave it alive when the application quits
     // during an update.
@@ -80,7 +80,7 @@ QString AppImageUpdater::appImagePath()
 
 bool AppImageUpdater::isSupported()
 {
-#ifdef FAXWERK_HAVE_APPIMAGEUPDATE
+#ifdef FAXPROGRAMM_HAVE_APPIMAGEUPDATE
     return !appImagePath().isEmpty();
 #else
     return false;
@@ -89,7 +89,7 @@ bool AppImageUpdater::isSupported()
 
 void AppImageUpdater::checkForUpdate()
 {
-#ifdef FAXWERK_HAVE_APPIMAGEUPDATE
+#ifdef FAXPROGRAMM_HAVE_APPIMAGEUPDATE
     if (isBusy() || !isSupported())
         return;
     m_checking = true;
@@ -132,7 +132,7 @@ void AppImageUpdater::checkForUpdate()
 
 void AppImageUpdater::startUpdate()
 {
-#ifdef FAXWERK_HAVE_APPIMAGEUPDATE
+#ifdef FAXPROGRAMM_HAVE_APPIMAGEUPDATE
     if (isBusy())
         return;
     if (!isSupported()) {
@@ -143,7 +143,7 @@ void AppImageUpdater::startUpdate()
     m_newPath.clear();
     try {
         // Not overwriting: the new version gets the file name from the release
-        // (Faxwerk-<version>-x86_64.AppImage) next to the current file.
+        // (FaxProgramm-<version>-x86_64.AppImage) next to the current file.
         m_updater = std::make_unique<Updater>(QFile::encodeName(appImagePath()).toStdString(), false);
     } catch (const std::exception &e) {
         emit updateFinished(false, QString::fromLocal8Bit(e.what()));
@@ -163,7 +163,7 @@ void AppImageUpdater::startUpdate()
 
 void AppImageUpdater::poll()
 {
-#ifdef FAXWERK_HAVE_APPIMAGEUPDATE
+#ifdef FAXPROGRAMM_HAVE_APPIMAGEUPDATE
     if (!m_updater) {
         m_pollTimer->stop();
         return;
@@ -181,7 +181,7 @@ void AppImageUpdater::poll()
 
 void AppImageUpdater::finishUpdate()
 {
-#ifdef FAXWERK_HAVE_APPIMAGEUPDATE
+#ifdef FAXPROGRAMM_HAVE_APPIMAGEUPDATE
     const std::unique_ptr<Updater> updater = std::move(m_updater);
     m_lastMessage = lastStatusMessage(*updater, m_lastMessage);
     if (updater->hasError()) {
@@ -238,13 +238,13 @@ bool AppImageUpdater::launchNewVersion()
 QString AppImageUpdater::updateDescription() const
 {
     return QStringLiteral("Die neue Version ersetzt die AppImage-Datei, aus der %1 gestartet wurde.")
-        .arg(QStringLiteral(FAXWERK_PRODUCT_NAME));
+        .arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME));
 }
 
 QString AppImageUpdater::launchQuestion() const
 {
     return QStringLiteral("Die neue Version ist installiert. %1 jetzt neu starten?")
-        .arg(QStringLiteral(FAXWERK_PRODUCT_NAME));
+        .arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME));
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

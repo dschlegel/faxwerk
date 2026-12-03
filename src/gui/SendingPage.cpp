@@ -11,7 +11,7 @@
 #include <QScrollArea>
 #include <QVBoxLayout>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 namespace {
 
@@ -111,7 +111,7 @@ SendingPage::SendingPage(QWidget *parent)
 
     m_cancel = new QPushButton(QStringLiteral("Senden abbrechen"));
     sideLayout->addWidget(m_cancel);
-    m_cancelNote = new QLabel(QStringLiteral("Faxwerk legt dann sauber auf und meldet sich ab."));
+    m_cancelNote = new QLabel(QStringLiteral("FaxProgramm legt dann sauber auf und meldet sich ab."));
     m_cancelNote->setProperty("role", QStringLiteral("muted"));
     m_cancelNote->setAlignment(Qt::AlignHCenter);
     m_cancelNote->setWordWrap(true);
@@ -317,4 +317,4 @@ void SendingPage::resizeEvent(QResizeEvent *event)
     QWidget::resizeEvent(event);
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

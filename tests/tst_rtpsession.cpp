@@ -6,7 +6,7 @@
 
 #include <vector>
 
-using namespace faxwerk;
+using namespace faxprogramm;
 
 namespace {
 

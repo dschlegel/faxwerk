@@ -12,11 +12,11 @@ class QBoxLayout;
 class QLabel;
 class QPushButton;
 
-namespace faxwerk {
+namespace faxprogramm {
 class FaxJob;
 }
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 class PageProgressWidget;
 class StepList;
@@ -80,4 +80,4 @@ private:
     bool m_success = false;
 };
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

@@ -10,7 +10,7 @@
 #include <QPainter>
 #include <QPdfWriter>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 bool writeSendReport(const JournalEntry &entry, const QString &path, QString *error)
 {
@@ -21,7 +21,7 @@ bool writeSendReport(const JournalEntry &entry, const QString &path, QString *er
     writer.setResolution(300);
     writer.setPageMargins(QMarginsF(20, 20, 20, 20), QPageLayout::Millimeter);
     writer.setTitle(QStringLiteral("Sendebericht"));
-    writer.setCreator(QStringLiteral("%1 %2").arg(QStringLiteral(FAXWERK_PRODUCT_NAME), QStringLiteral(FAXWERK_VERSION)));
+    writer.setCreator(QStringLiteral("%1 %2").arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME), QStringLiteral(FAXPROGRAMM_VERSION)));
 
     QPainter painter;
     if (!painter.begin(&writer)) {
@@ -43,7 +43,7 @@ bool writeSendReport(const JournalEntry &entry, const QString &path, QString *er
     int y = 0;
     painter.setPen(light.deep);
     painter.setFont(font(10, false));
-    painter.drawText(QRect(0, y, width, 120), Qt::AlignLeft | Qt::AlignTop, QStringLiteral(FAXWERK_PRODUCT_NAME));
+    painter.drawText(QRect(0, y, width, 120), Qt::AlignLeft | Qt::AlignTop, QStringLiteral(FAXPROGRAMM_PRODUCT_NAME));
     y += 140;
 
     painter.setPen(light.text);
@@ -103,4 +103,4 @@ bool writeSendReport(const JournalEntry &entry, const QString &path, QString *er
     return true;
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

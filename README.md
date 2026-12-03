@@ -1,6 +1,6 @@
-# Faxwerk
+# FaxProgramm
 
-Faxwerk sends PDF documents as a fax through a home router that offers IP telephony,
+FaxProgramm sends PDF documents as a fax through a home router that offers IP telephony,
 such as an AVM FRITZ!Box. It registers with the router over SIP as an IP phone, dials the
 destination and runs the T.30 fax protocol in software (spandsp) over a G.711 audio
 stream. You don't need a fax modem, an ISDN card or CAPI.
@@ -8,14 +8,18 @@ stream. You don't need a fax modem, an ISDN card or CAPI.
 Windows and macOS are the target platforms, with installers for both. Development
 happens on Linux in a Docker dev container, and there is a Linux AppImage as well.
 
-![Faxwerk: a new fax with three pages, ready to send](docs/screenshots/neues-fax.png)
+![FaxProgramm: a new fax with three pages, ready to send](docs/screenshots/neues-fax.png)
 
 > **Status:** desktop app (Qt Widgets, German user interface) and command line tool.
 > T.38 is planned. The architecture has a replaceable transport backend for it (see
 > [Architecture](#architecture)).
 
-*FRITZ!Box is a trademark of AVM GmbH. Faxwerk is not affiliated with AVM. The product
-name is set with the CMake cache variable `FAXWERK_PRODUCT_NAME` (default `Faxwerk`), and
+*FaxProgramm was called Faxwerk before. On its first start it copies the old configuration
+(`Faxwerk/faxwerk.ini`), contacts and journal to the new places, and moves keychain entries
+from the service `Faxwerk` to `FaxProgramm`; the old files stay untouched.*
+
+*FRITZ!Box is a trademark of AVM GmbH. FaxProgramm is not affiliated with AVM. The product
+name is set with the CMake cache variable `FAXPROGRAMM_PRODUCT_NAME` (default `FaxProgramm`), and
 CMake refuses names that contain "FRITZ".*
 
 ---
@@ -62,7 +66,7 @@ Requirements: Docker (or Podman via `DOCKER=podman`).
 scripts/dev.sh            # build image, configure, build (-Werror), run ctest
 scripts/dev.sh test       # configure + build + ctest (image must exist or is built)
 scripts/dev.sh shell      # interactive shell in the container
-scripts/dev.sh run register-test --user faxwerk620   # run the CLI in the container
+scripts/dev.sh run register-test --user faxprogramm620   # run the CLI in the container
 ```
 
 The script mounts the repository at `/workspace`, runs as your uid/gid and builds into
@@ -85,7 +89,7 @@ in the tests), `libtiff-tools` for debugging, and the autotools that upstream sp
 Manual build inside the container:
 
 ```sh
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DFAXWERK_WERROR=ON
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DFAXPROGRAMM_WERROR=ON
 cmake --build build
 ctest --test-dir build --output-on-failure
 ```
@@ -95,16 +99,16 @@ ctest --test-dir build --output-on-failure
 Ubuntu ships spandsp 0.0.6. Windows and macOS builds need upstream spandsp
 ([freeswitch/spandsp](https://github.com/freeswitch/spandsp)), which uses different callback
 signatures. CMake detects the API with `check_cxx_source_compiles` (`cmake/SpanDspApi.cmake`)
-and defines `FAXWERK_SPANDSP_NEW_API` (and `FAXWERK_SPANDSP_LOG_USER_DATA`).
+and defines `FAXPROGRAMM_SPANDSP_NEW_API` (and `FAXPROGRAMM_SPANDSP_LOG_USER_DATA`).
 
-To build upstream spandsp in the container and then build and test Faxwerk against it:
+To build upstream spandsp in the container and then build and test FaxProgramm against it:
 
 ```sh
 scripts/dev.sh upstream            # optional argument: git ref, default master
 ```
 
 The script clones spandsp to `build/upstream/spandsp`, installs it to
-`build/upstream/prefix`, configures Faxwerk with `CMAKE_PREFIX_PATH` pointing there, checks
+`build/upstream/prefix`, configures FaxProgramm with `CMAKE_PREFIX_PATH` pointing there, checks
 that the new API was detected and runs ctest.
 
 ## Packages and installers
@@ -114,9 +118,9 @@ working tree, runs the tests and packages the result into `out/`:
 
 | Platform | Command | Result |
 |----------|---------|--------|
-| Windows | `scripts/package-windows.sh` (MSYS2 UCRT64 shell) | `Faxwerk-<version>-windows-x64-setup.exe` |
-| macOS | `scripts/package-macos.sh` | `Faxwerk-<version>-macos-<arch>.dmg` and `.pkg` |
-| Linux | `scripts/dev.sh appimage` (dev container) | `Faxwerk-<version>-x86_64.AppImage` |
+| Windows | `scripts/package-windows.sh` (MSYS2 UCRT64 shell) | `FaxProgramm-<version>-windows-x64-setup.exe` |
+| macOS | `scripts/package-macos.sh` | `FaxProgramm-<version>-macos-<arch>.dmg` and `.pkg` |
+| Linux | `scripts/dev.sh appimage` (dev container) | `FaxProgramm-<version>-x86_64.AppImage` |
 
 The version comes from `git describe`. Windows and macOS have no usable spandsp
 package, so both scripts first build upstream spandsp with `scripts/build-spandsp.sh`
@@ -141,14 +145,14 @@ scripts/package-windows.sh
 The script copies the programs into `build/windows/dist`. `windeployqt` adds Qt to that
 folder, and the script then adds every other DLL the programs load (the MinGW runtime,
 spandsp, libtiff and their dependencies). The folder runs as it is. Inno Setup
-(`packaging/windows/faxwerk.iss`) turns it into an installer with a German and an
+(`packaging/windows/faxprogramm.iss`) turns it into an installer with a German and an
 English user interface. The installer:
 
-- installs to `C:\Program Files\Faxwerk`,
+- installs to `C:\Program Files\FaxProgramm`,
 - adds a Start menu entry and an optional desktop icon,
 - adds "Open with" for PDFs (it doesn't become the default PDF viewer),
-- adds a firewall rule that allows incoming UDP for `faxwerk-gui.exe` and `faxwerk.exe`
-  in private networks (the router sends SIP requests and RTP audio to Faxwerk),
+- adds a firewall rule that allows incoming UDP for `faxprogramm-gui.exe` and `faxprogramm.exe`
+  in private networks (the router sends SIP requests and RTP audio to FaxProgramm),
 - removes all of this again when it is uninstalled.
 
 The installer isn't signed, so Windows SmartScreen warns the first time it runs:
@@ -164,8 +168,8 @@ scripts/windows-vm.sh build   # installer in out/windows/
 scripts/windows-vm.sh stop
 ```
 
-The VM's screen is at http://127.0.0.1:8006 (user and password `faxwerk`) for trying the
-installer. Disk and SSH key live in `~/.local/share/faxwerk-windows-vm`.
+The VM's screen is at http://127.0.0.1:8006 (user and password `faxprogramm`) for trying the
+installer. Disk and SSH key live in `~/.local/share/faxprogramm-windows-vm`.
 
 ### macOS
 
@@ -176,12 +180,12 @@ brew install qt qtkeychain libtiff jpeg-turbo autoconf automake libtool ninja pk
 scripts/package-macos.sh
 ```
 
-The result is `build/macos/dist/Faxwerk.app`, a disk image and an installer package
+The result is `build/macos/dist/FaxProgramm.app`, a disk image and an installer package
 (`.pkg`, installs the app into `/Applications`). `macdeployqt` copies Qt,
 spandsp and libtiff into the bundle. The command line tool is inside the bundle at
-`Faxwerk.app/Contents/Helpers/faxwerk`; the installer package also puts a small
-`/usr/local/bin/faxwerk` script in place that starts it (an existing
-`/usr/local/bin/faxwerk` from elsewhere is left alone). The bundle declares PDF as a document type
+`FaxProgramm.app/Contents/Helpers/faxprogramm`; the installer package also puts a small
+`/usr/local/bin/faxprogramm` script in place that starts it (an existing
+`/usr/local/bin/faxprogramm` from elsewhere is left alone). The bundle declares PDF as a document type
 ("Open with" in Finder). It also has the local network usage text that macOS 15 and
 later show before the app may reach the router.
 
@@ -189,7 +193,7 @@ later show before the app may reach the router.
 certificate, the app is only signed ad hoc and not notarized. Gatekeeper blocks the
 first start of a downloaded copy:
 
-1. Open the disk image and drag *Faxwerk* to *Programme*.
+1. Open the disk image and drag *FaxProgramm* to *Programme*.
 2. Start it once. macOS refuses to open it.
 3. Go to *Systemeinstellungen › Datenschutz & Sicherheit* and choose *Dennoch öffnen*
    (on macOS 14 a right click on the app › *Öffnen* is enough).
@@ -200,7 +204,7 @@ app then starts without a further warning, because the installer sets no quarant
 flag. With a "Developer ID Installer" certificate, `PKG_SIGN_IDENTITY` signs the package.
 
 Alternatively remove the quarantine flag in the terminal:
-`xattr -dr com.apple.quarantine /Applications/Faxwerk.app`. A copy built on the Mac
+`xattr -dr com.apple.quarantine /Applications/FaxProgramm.app`. A copy built on the Mac
 itself with `scripts/package-macos.sh` has no quarantine flag and starts directly.
 
 The GitHub build runs on Apple Silicon with Homebrew's libraries, so that disk image
@@ -216,32 +220,32 @@ scripts/dev.sh appimage
 This builds a release version in the dev container and packages it with
 [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy) and its Qt plugin. The script
 downloads both into `build/appimage/tools` on the first run. The AppImage starts the
-desktop app, and the command line tool is in it as `usr/bin/faxwerk`. The container is
+desktop app, and the command line tool is in it as `usr/bin/faxprogramm`. The container is
 Ubuntu 24.04, so the AppImage needs glibc 2.39 or newer.
 
 The AppImage carries update information for
 [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate): it looks for new
 versions in the latest GitHub release of this repository
-(`gh-releases-zsync|dschlegel|faxwerk|latest|Faxwerk-*-x86_64.AppImage.zsync`). The script
+(`gh-releases-zsync|dschlegel|faxprogramm|latest|FaxProgramm-*-x86_64.AppImage.zsync`). The script
 also writes a `.zsync` file next to the AppImage; both are attached to the release.
 
-`FAXWERK_UPDATE_INFORMATION` overrides this, e.g. for a fork or your own server, and
+`FAXPROGRAMM_UPDATE_INFORMATION` overrides this, e.g. for a fork or your own server, and
 `none` builds without update information:
 
 ```sh
-FAXWERK_UPDATE_INFORMATION='zsync|https://example.org/faxwerk/Faxwerk-latest-x86_64.AppImage.zsync' \
+FAXPROGRAMM_UPDATE_INFORMATION='zsync|https://example.org/faxprogramm/FaxProgramm-latest-x86_64.AppImage.zsync' \
     scripts/dev.sh appimage
 ```
 
-On GitHub the repository variable `FAXWERK_UPDATE_INFORMATION` does the same.
+On GitHub the repository variable `FAXPROGRAMM_UPDATE_INFORMATION` does the same.
 
 The desktop app updates itself with
 [libappimageupdate](https://github.com/AppImageCommunity/AppImageUpdate): a few seconds
 after the start it checks the update information in the background, and when a new
 release is there, an "Update verfügbar" button appears in the top bar. It downloads only
-the changed blocks, puts `Faxwerk-<new version>-x86_64.AppImage` next to the old file,
+the changed blocks, puts `FaxProgramm-<new version>-x86_64.AppImage` next to the old file,
 removes the old one and offers a restart. The dev container builds libappimageupdate
-from source into `/usr/local`; the CMake option `FAXWERK_APPIMAGEUPDATE` (`AUTO`, `ON`,
+from source into `/usr/local`; the CMake option `FAXPROGRAMM_APPIMAGEUPDATE` (`AUTO`, `ON`,
 `OFF`) controls whether it is used. Outside an AppImage (`$APPIMAGE` not set) the app
 does not look for updates.
 
@@ -253,15 +257,15 @@ The desktop app looks for a new version a few seconds after the start and then s
 | Platform | How |
 |----------|-----|
 | Linux AppImage | libappimageupdate, see above |
-| Windows | latest GitHub release: downloads `Faxwerk-<version>-windows-x64-setup.exe` and starts it |
+| Windows | latest GitHub release: downloads `FaxProgramm-<version>-windows-x64-setup.exe` and starts it |
 | macOS | latest GitHub release: downloads the `.pkg` (otherwise the `.dmg`) and opens it |
 
 Windows and macOS ask `https://api.github.com/repos/<repository>/releases/latest` and
 compare the tag (`v0.2.0`) with the version of the build, i.e. `project(... VERSION)` in
 `CMakeLists.txt`. The download is checked against the size and the SHA-256 digest GitHub
-lists for the file. The repository is the CMake cache variable `FAXWERK_UPDATE_REPOSITORY`
-(default `dschlegel/faxwerk`, empty disables the check). The environment variable
-`FAXWERK_NO_UPDATE_CHECK` switches the check off on all platforms. The repository must be
+lists for the file. The repository is the CMake cache variable `FAXPROGRAMM_UPDATE_REPOSITORY`
+(default `dschlegel/faxprogramm`, empty disables the check). The environment variable
+`FAXPROGRAMM_NO_UPDATE_CHECK` switches the check off on all platforms. The repository must be
 public; drafts and pre-releases are not offered.
 
 A release:
@@ -289,15 +293,15 @@ when spandsp is built separately: `FindSpanDSP.cmake` falls back to
 
 ## Setting up the FRITZ!Box
 
-Create an IP phone for Faxwerk in the FRITZ!Box web interface (wording from current
+Create an IP phone for FaxProgramm in the FRITZ!Box web interface (wording from current
 FRITZ!OS versions; older versions differ slightly):
 
 1. **Telefonie → Telefoniegeräte → Neues Gerät einrichten**
 2. Choose **Telefon (mit und ohne Anrufbeantworter)**, then **LAN/WLAN (IP-Telefon)**, and give it a
-   name such as "Faxwerk".
-3. Set a **Benutzername** (user name) and a strong **Kennwort** (password). Faxwerk uses
+   name such as "FaxProgramm".
+3. Set a **Benutzername** (user name) and a strong **Kennwort** (password). FaxProgramm uses
    these as `--user` and the password.
-4. Choose the **outgoing number** for faxes. Incoming calls are not needed: Faxwerk rejects
+4. Choose the **outgoing number** for faxes. Incoming calls are not needed: FaxProgramm rejects
    them with `486 Busy Here`, so don't assign incoming numbers if the dialog allows it.
 5. Finish the wizard. The registrar is `fritz.box` (or the box's IP, for example
    `192.168.178.1`) on port 5060.
@@ -307,18 +311,18 @@ FRITZ!OS versions; older versions differ slightly):
 1. **Check the registration:**
 
    ```sh
-   export FAXWERK_PASSWORD='the password from step 3'
-   faxwerk register-test --server fritz.box --user faxwerk620 --sip-trace register.log
+   export FAXPROGRAMM_PASSWORD='the password from step 3'
+   faxprogramm register-test --server fritz.box --user faxprogramm620 --sip-trace register.log
    ```
 
-   A successful run prints `OK: registered as faxwerk620@fritz.box (expires … s, …)`. The
+   A successful run prints `OK: registered as faxprogramm620@fritz.box (expires … s, …)`. The
    phone shows up as registered in the FRITZ!Box for a moment and then unregisters. Exit
    code 5 means the user name or password is wrong.
 
 2. **Send a test fax** to a fax machine you control or to a fax test service:
 
    ```sh
-   faxwerk send --server fritz.box --user faxwerk620 \
+   faxprogramm send --server fritz.box --user faxprogramm620 \
        --to 0301234567 --pdf letter.pdf \
        --ident "+49 30 1234567" --header "Example Ltd." \
        --sip-trace send.log --verbose
@@ -332,12 +336,12 @@ FRITZ!OS versions; older versions differ slightly):
 To check how a PDF will look as a fax without sending it:
 
 ```sh
-faxwerk render --pdf letter.pdf --out letter.tif [--dither]
+faxprogramm render --pdf letter.pdf --out letter.tif [--dither]
 ```
 
 ## Desktop app
 
-`faxwerk-gui` (`Faxwerk.app` on macOS) uses the same configuration file as the command
+`faxprogramm-gui` (`FaxProgramm.app` on macOS) uses the same configuration file as the command
 line tool. On the first start it opens a short setup in three steps: the routers (IP
 phone credentials with a button that tests the registration, header line and station
 ID), an optional FRITZ!Box user for the phonebook, and the transfer options. After that
@@ -354,8 +358,8 @@ that are saved together):
   and the result, with retry and edit actions. Closing the window while a fax is being
   sent hangs up and unregisters first.
 - **Gesendet:** every send attempt with its result in plain language, saved in
-  `journal.json` in the app data directory (`%APPDATA%\Faxwerk` on Windows,
-  `~/Library/Application Support/Faxwerk` on macOS, `~/.local/share/Faxwerk` on Linux). Entries can be sent again or saved as a PDF
+  `journal.json` in the app data directory (`%APPDATA%\FaxProgramm` on Windows,
+  `~/Library/Application Support/FaxProgramm` on macOS, `~/.local/share/FaxProgramm` on Linux). Entries can be sent again or saved as a PDF
   transmission report.
 - **Kontakte:** the phonebooks of the routers, with search. Selected entries can be
   changed, and new ones added; both are saved in the FRITZ!Box.
@@ -363,7 +367,7 @@ that are saved together):
 **Keyboard.** Ctrl+1 to Ctrl+4 (⌘ on macOS) open the four pages, Ctrl+N starts a new fax
 in the number field, Ctrl+O adds a PDF, F5 (⌘R) looks for the reachable location again.
 On macOS the app has a menu bar with these commands, *Einstellungen …* (⌘,) and *Über
-Faxwerk*. The app uses the system font of each platform.
+FaxProgramm*. The app uses the system font of each platform.
 
 **Dark mode.** The app follows the light or dark mode of the system and switches along
 when it changes (Qt 6.5 or newer; older Qt reads the system palette at start).
@@ -375,7 +379,7 @@ when the system asks for more contrast (Qt 6.10 or newer). The dark
 colors keep the aubergine of the brand on slightly violet surfaces; the page previews
 and the transmission report stay white, as on paper. All colors are in
 `src/gui/resources/colors.ini`, one section per appearance (`[light]`, `[dark]`,
-`[contrast]`); the style sheet `faxwerk.qss` refers to them as `@name`, e.g.
+`[contrast]`); the style sheet `faxprogramm.qss` refers to them as `@name`, e.g.
 `background: @surface;`. To change a color, edit it there and rebuild; `tst_guilogic`
 checks that every section names every color.
 
@@ -422,13 +426,13 @@ New contacts go to the main phonebook (ID 0) of the location found last.
 **Passwords.** The app keeps the SIP and phonebook passwords in the keychain of the
 system (with [QtKeychain](https://github.com/frankosterfeld/qtkeychain)): the Windows
 Credential Manager, the macOS Keychain, or on Linux the Secret Service (GNOME Keyring,
-KeePassXC) or KWallet. The entries are under the service `Faxwerk`, named
+KeePassXC) or KWallet. The entries are under the service `FaxProgramm`, named
 `<location id>/sip` and `<location id>/phonebook`. Passwords that an older version wrote
 into the INI file move into the keychain at the next start. Only when there is no keychain
 (e.g. a Linux desktop without Secret Service) the app writes them into the INI file as
-before and says so when saving. A build without QtKeychain (`-DFAXWERK_KEYCHAIN=OFF`, or
+before and says so when saving. A build without QtKeychain (`-DFAXPROGRAMM_KEYCHAIN=OFF`, or
 `AUTO` when it is not found) always uses the INI file; the packages are built with
-`FAXWERK_KEYCHAIN=ON`. On macOS the command line tool is a different program than the app,
+`FAXPROGRAMM_KEYCHAIN=ON`. On macOS the command line tool is a different program than the app,
 so the Keychain asks once whether it may read the entry (*Immer erlauben*); with the
 ad-hoc signed packages it may ask again after an update.
 
@@ -439,23 +443,23 @@ with DM Sans and falls back to the system font when DM Sans is not installed.
 ## Command line reference
 
 ```
-faxwerk send --to <number> --pdf <file> [--pdf ...]
+faxprogramm send --to <number> --pdf <file> [--pdf ...]
              [--server fritz.box] [--port 5060] [--domain <domain>]
-             [--user <name>] [--auth-user <name>] [--password <secret> | env FAXWERK_PASSWORD]
+             [--user <name>] [--auth-user <name>] [--password <secret> | env FAXPROGRAMM_PASSWORD]
              [--ident "+49 ..."] [--header "..."] [--max-rate 9600|14400] [--no-ecm]
              [--dither] [--timeout <seconds>] [--local-port N]
              [--sip-trace <file>] [--verbose] [--config <file.ini>]
-faxwerk register-test [SIP options as above]
-faxwerk render --pdf <file> [--pdf ...] --out <file.tif> [--dither]
+faxprogramm register-test [SIP options as above]
+faxprogramm render --pdf <file> [--pdf ...] --out <file.tif> [--dither]
 ```
 
-- Faxwerk takes the password from `--password`, then the `FAXWERK_PASSWORD` environment
+- FaxProgramm takes the password from `--password`, then the `FAXPROGRAMM_PASSWORD` environment
   variable, then the INI file, then the keychain entry the desktop app wrote for the location
   in `[sip] location=`. If none of these is set and stdin is a terminal, it asks for
   the password (without echo). `--password` is visible in the process list, so use the
   environment variable. Passwords are never logged.
 - `--ident` is the station ID (TSI, at most 20 characters) and `--header` the page header line
-  (at most 50 characters). The header line may contain umlauts and ß. Faxwerk converts it to
+  (at most 50 characters). The header line may contain umlauts and ß. FaxProgramm converts it to
   the character set of spandsp's header font (code page 437), and prints characters that set
   lacks, such as €, as `?`.
 - `--max-rate 9600` (default) uses V.29/V.27ter, and `14400` also allows V.17. Over IP the
@@ -464,9 +468,9 @@ faxwerk render --pdf <file> [--pdf ...] --out <file.tif> [--dither]
 ## Configuration file
 
 The same settings can be stored in an INI file (QSettings). The default path is
-`~/.config/Faxwerk/faxwerk.ini` on Linux/macOS and `%APPDATA%\Faxwerk\faxwerk.ini` on
+`~/.config/FaxProgramm/faxprogramm.ini` on Linux/macOS and `%APPDATA%\FaxProgramm\faxprogramm.ini` on
 Windows; `--config <file>` picks another one. See
-[`docs/faxwerk.ini.example`](docs/faxwerk.ini.example). Command line options override the
+[`docs/faxprogramm.ini.example`](docs/faxprogramm.ini.example). Command line options override the
 file.
 
 ## Exit codes
@@ -483,12 +487,12 @@ file.
 | 7    | Call failed (busy, number not found, no answer, rejected) |
 | 8    | Fax transfer failed (T.30 negotiation or page transfer) |
 | 9    | Overall timeout exceeded |
-| 130  | Interrupted (Ctrl+C); Faxwerk hangs up and unregisters first |
+| 130  | Interrupted (Ctrl+C); FaxProgramm hangs up and unregisters first |
 
 ## Architecture
 
 ```
-src/core (static library faxwerk_core)
+src/core (static library faxprogramm_core)
   sip/SipMessage      RFC 3261 parser/serializer
   sip/DigestAuth      digest authentication
   sip/Sdp             SDP offer/answer, T.38 detection
@@ -499,8 +503,8 @@ src/core (static library faxwerk_core)
   transport/FaxTransport       abstract delivery backend
   transport/SipG711Transport   REGISTER -> INVITE -> RTP+FaxEngine -> BYE -> unregister
   FaxJob              rasterize -> transport -> outcome, overall timeout
-src/cli               faxwerk executable
-src/gui               desktop app (faxwerk_gui_lib + faxwerk-gui), German UI
+src/cli               faxprogramm executable
+src/gui               desktop app (faxprogramm_gui_lib + faxprogramm-gui), German UI
 tests/                QtTest suites incl. MockFritzBox
 ```
 
@@ -530,10 +534,10 @@ upstream spandsp.
 
 ## Known limitations and risks
 
-- **T.38:** Faxwerk declines T.38 re-INVITEs and stays on G.711. This works as long as the
+- **T.38:** FaxProgramm declines T.38 re-INVITEs and stays on G.711. This works as long as the
   router or provider accepts the refusal. Some providers only carry faxes reliably over T.38.
   On those lines, G.711 transfers can fail at higher rates or lengths.
-- **Passthrough to the provider:** the mock tests only cover the hop between Faxwerk and the
+- **Passthrough to the provider:** the mock tests only cover the hop between FaxProgramm and the
   router. Whether the FRITZ!Box passes the G.711 stream to the SIP provider unchanged (no
   transcoding to a compressed codec, no echo cancellation or comfort noise in the way) depends
   on the box and the provider. A real test on the target line is essential.
@@ -544,12 +548,12 @@ upstream spandsp.
 
 ## Licensing
 
-Faxwerk is free software under the [GNU General Public License, version 3 or any later
+FaxProgramm is free software under the [GNU General Public License, version 3 or any later
 version](LICENSE) (`GPL-3.0-or-later`). Copyright © 2026 Daniel Schlegel.
 
 The libraries keep their own licenses: spandsp is LGPL-2.1 and Qt is used under the
 LGPL-3, both linked dynamically. libtiff uses a BSD-style license; the libtiff of the
 packages also brings jbigkit (GPL-2.0-or-later) and other libraries under free licenses.
-All of them can be combined with the GPL-3.0. The SIP implementation is Faxwerk's own.
+All of them can be combined with the GPL-3.0. The SIP implementation is FaxProgramm's own.
 The packages include the license text (`LICENSE.txt` on Windows and macOS,
-`usr/share/doc/faxwerk/LICENSE` in the AppImage).
+`usr/share/doc/faxprogramm/LICENSE` in the AppImage).

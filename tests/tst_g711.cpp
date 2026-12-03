@@ -4,7 +4,7 @@
 
 #include <cstdlib>
 
-using namespace faxwerk;
+using namespace faxprogramm;
 
 class TestG711 : public QObject
 {

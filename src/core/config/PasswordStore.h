@@ -4,7 +4,7 @@
 
 #include <memory>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 // Where the desktop app and the command line tool keep passwords, so that
 // they don't end up readable in the INI file.
@@ -30,7 +30,7 @@ public:
     virtual Result write(const QString &key, const QString &password, QString *error = nullptr) = 0;
     virtual Result remove(const QString &key, QString *error = nullptr) = 0;
 
-    // The keychain of the operating system, or nullptr when Faxwerk was built
+    // The keychain of the operating system, or nullptr when FaxProgramm was built
     // without QtKeychain.
     static std::unique_ptr<PasswordStore> createSystem();
 
@@ -39,4 +39,4 @@ public:
     static QString phonebookKey(const QString &locationId);
 };
 
-} // namespace faxwerk
+} // namespace faxprogramm

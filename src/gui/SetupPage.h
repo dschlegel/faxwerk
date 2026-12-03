@@ -16,11 +16,11 @@ class QLineEdit;
 class QPushButton;
 class QStackedWidget;
 
-namespace faxwerk {
+namespace faxprogramm {
 class SipUserAgent;
 }
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 class FritzPhonebook;
 
@@ -42,11 +42,11 @@ public:
     void load(const AppSettings &settings, bool firstRun);
 
 signals:
-    void saved(const faxwerk::gui::AppSettings &settings);
+    void saved(const faxprogramm::gui::AppSettings &settings);
     void connectionChecked(bool ok, const QString &locationId);
     void cancelled();
     // The phonebook check read the phonebooks of a location.
-    void phonebookRead(const QString &locationId, const QList<faxwerk::gui::Contact> &contacts);
+    void phonebookRead(const QString &locationId, const QList<faxprogramm::gui::Contact> &contacts);
 
 private:
     void showStep(int step);
@@ -118,4 +118,4 @@ private:
     QComboBox *m_appearance = nullptr;
 };
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

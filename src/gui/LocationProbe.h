@@ -7,7 +7,7 @@
 
 #include <vector>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 // Finds the location whose router is reachable right now (for example the one
 // the VPN currently connects to): registers at all locations in parallel,
@@ -49,4 +49,4 @@ private:
     QTimer m_timeout;
 };
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

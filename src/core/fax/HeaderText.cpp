@@ -5,7 +5,7 @@
 #include <array>
 #include <cstdint>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 namespace {
 
@@ -57,4 +57,4 @@ QByteArray toFaxHeaderCharset(const QString &text)
     return result;
 }
 
-} // namespace faxwerk
+} // namespace faxprogramm

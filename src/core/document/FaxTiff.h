@@ -4,7 +4,7 @@
 #include <QList>
 #include <QString>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 // Fax page geometry (ITU-T T.4, "fine" resolution).
 namespace faxpage {
@@ -32,4 +32,4 @@ struct FaxTiffInfo
 // Reads basic properties of every page of a TIFF file.
 bool readFaxTiffInfo(const QString &path, FaxTiffInfo *info, QString *error = nullptr);
 
-} // namespace faxwerk
+} // namespace faxprogramm

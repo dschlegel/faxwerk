@@ -14,7 +14,7 @@
 #include <algorithm>
 #include <optional>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 namespace {
 
@@ -471,4 +471,4 @@ bool ContactStore::knowsNumber(const QString &number, const AppSettings &setting
     return false;
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

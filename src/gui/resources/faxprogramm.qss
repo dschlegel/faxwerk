@@ -1,4 +1,4 @@
-/* Faxwerk desktop theme. @name stands for a color role; Theme.cpp replaces
+/* FaxProgramm desktop theme. @name stands for a color role; Theme.cpp replaces
    it with the light or the dark value (see ThemeColors in Theme.h). */
 
 QMainWindow, QWidget#page, QScrollArea, QScrollArea > QWidget > QWidget#scrollContent {

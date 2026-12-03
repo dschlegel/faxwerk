@@ -1,6 +1,6 @@
 #include "Sdp.h"
 
-namespace faxwerk {
+namespace faxprogramm {
 
 namespace {
 
@@ -289,4 +289,4 @@ std::optional<AudioEndpointInfo> remoteAudio(const SdpSession &session)
 }
 
 } // namespace sdp
-} // namespace faxwerk
+} // namespace faxprogramm

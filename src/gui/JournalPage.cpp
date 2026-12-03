@@ -18,7 +18,7 @@
 #include <QStandardPaths>
 #include <QVBoxLayout>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 namespace {
 
@@ -347,4 +347,4 @@ void JournalPage::resizeEvent(QResizeEvent *event)
     QWidget::resizeEvent(event);
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

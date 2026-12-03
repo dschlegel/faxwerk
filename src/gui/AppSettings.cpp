@@ -5,7 +5,7 @@
 #include <QSet>
 #include <QUuid>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 namespace {
 
@@ -78,7 +78,7 @@ SipAccount AppSettings::account(const Location &location) const
     account.displayName = displayName;
     account.localPort = localPort;
     account.registerExpires = expires;
-    account.userAgent = QStringLiteral("%1/%2").arg(QStringLiteral(FAXWERK_PRODUCT_NAME), QStringLiteral(FAXWERK_VERSION));
+    account.userAgent = QStringLiteral("%1/%2").arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME), QStringLiteral(FAXPROGRAMM_VERSION));
     return account;
 }
 
@@ -151,7 +151,7 @@ AppSettings AppSettings::load(QSettings &ini, PasswordStore *passwords)
         s.locations.append(location);
     }
     if (!s.locations.isEmpty() && s.locations.first().password.isEmpty())
-        s.locations.first().password = qEnvironmentVariable("FAXWERK_PASSWORD");
+        s.locations.first().password = qEnvironmentVariable("FAXPROGRAMM_PASSWORD");
     return s;
 }
 
@@ -256,7 +256,7 @@ bool AppSettings::save(QSettings &ini, PasswordStore *passwords, QString *error)
 std::unique_ptr<QSettings> AppSettings::openDefault()
 {
     return std::make_unique<QSettings>(QSettings::IniFormat, QSettings::UserScope,
-                                       QStringLiteral(FAXWERK_PRODUCT_NAME), QStringLiteral("faxwerk"));
+                                       QStringLiteral(FAXPROGRAMM_PRODUCT_NAME), QStringLiteral("faxprogramm"));
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

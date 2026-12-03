@@ -1,6 +1,6 @@
 #include "FaxTransport.h"
 
-namespace faxwerk {
+namespace faxprogramm {
 
 QString faxStatusName(FaxStatus status)
 {
@@ -20,4 +20,4 @@ QString faxStatusName(FaxStatus status)
     return QStringLiteral("unknown");
 }
 
-} // namespace faxwerk
+} // namespace faxprogramm

@@ -9,9 +9,9 @@
 
 #include <memory>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
-// One router Faxwerk can send through (e.g. one practice), with its own IP
+// One router FaxProgramm can send through (e.g. one practice), with its own IP
 // phone credentials and sender details.
 struct Location
 {
@@ -88,4 +88,4 @@ struct AppSettings
     static std::unique_ptr<QSettings> openDefault();
 };
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

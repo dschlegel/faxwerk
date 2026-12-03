@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds upstream spandsp (freeswitch/spandsp, the 3.x API that is needed on
 # Windows/macOS) from GitHub into build/upstream/prefix and then configures,
-# builds and tests Faxwerk against it. Meant to run inside the dev container.
+# builds and tests FaxProgramm against it. Meant to run inside the dev container.
 #
 # Usage: scripts/build-upstream-spandsp.sh [git-ref]
 set -euo pipefail
@@ -11,7 +11,7 @@ REF="${1:-master}"
 WORK="$REPO_DIR/build/upstream"
 SRC="$WORK/spandsp"
 PREFIX="$WORK/prefix"
-FAXWERK_BUILD="$WORK/faxwerk"
+FAXPROGRAMM_BUILD="$WORK/faxprogramm"
 
 mkdir -p "$WORK"
 if [ ! -d "$SRC/.git" ]; then
@@ -34,12 +34,12 @@ fi
 export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 export LD_LIBRARY_PATH="$PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
-cmake -S "$REPO_DIR" -B "$FAXWERK_BUILD" -G Ninja \
+cmake -S "$REPO_DIR" -B "$FAXPROGRAMM_BUILD" -G Ninja \
     -DCMAKE_BUILD_TYPE=Debug \
-    -DFAXWERK_WERROR=ON \
+    -DFAXPROGRAMM_WERROR=ON \
     -DCMAKE_PREFIX_PATH="$PREFIX"
-cmake --build "$FAXWERK_BUILD"
-grep -q 'FAXWERK_SPANDSP_NEW_API:INTERNAL=1' "$FAXWERK_BUILD/CMakeCache.txt" \
+cmake --build "$FAXPROGRAMM_BUILD"
+grep -q 'FAXPROGRAMM_SPANDSP_NEW_API:INTERNAL=1' "$FAXPROGRAMM_BUILD/CMakeCache.txt" \
     && echo "Detected new (upstream) spandsp API." \
     || { echo "error: upstream spandsp API was not detected" >&2; exit 1; }
-ctest --test-dir "$FAXWERK_BUILD" --output-on-failure
+ctest --test-dir "$FAXPROGRAMM_BUILD" --output-on-failure

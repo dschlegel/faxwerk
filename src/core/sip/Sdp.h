@@ -9,7 +9,7 @@
 
 #include <optional>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 // RTP payload types used for fax over G.711.
 enum : int {
@@ -81,4 +81,4 @@ std::optional<SdpSession> makeAnswer(const SdpSession &offer, const QHostAddress
 std::optional<AudioEndpointInfo> remoteAudio(const SdpSession &session);
 
 } // namespace sdp
-} // namespace faxwerk
+} // namespace faxprogramm

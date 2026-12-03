@@ -8,7 +8,7 @@
 #include <algorithm>
 #include <vector>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 namespace {
 
@@ -245,4 +245,4 @@ void RtpSession::handleDatagram(const QByteArray &data)
     m_audio->receiveAudio(pcm.data(), samples);
 }
 
-} // namespace faxwerk
+} // namespace faxprogramm

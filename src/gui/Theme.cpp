@@ -19,11 +19,11 @@
 #include <QStyleHints>
 #include <QWidget>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 namespace {
 
-constexpr char kThemedStyleProperty[] = "faxwerkThemedStyle";
+constexpr char kThemedStyleProperty[] = "faxprogrammThemedStyle";
 
 const QHash<QString, QColor ThemeColors::*> &roles()
 {
@@ -113,7 +113,7 @@ QHash<QString, ThemeColors> parseColorFile(const QString &text, QStringList *err
 const QHash<QString, ThemeColors> &colorSets()
 {
     static const QHash<QString, ThemeColors> sets = [] {
-        QFile file(QStringLiteral(":/faxwerk/colors.ini"));
+        QFile file(QStringLiteral(":/faxprogramm/colors.ini"));
         QStringList errors;
         QHash<QString, ThemeColors> parsed;
         if (file.open(QIODevice::ReadOnly))
@@ -334,7 +334,7 @@ void applyTheme(QApplication &app, Appearance appearance)
 
     app.installEventFilter(new ThemeFilter(&app));
 
-    QFile qss(QStringLiteral(":/faxwerk/faxwerk.qss"));
+    QFile qss(QStringLiteral(":/faxprogramm/faxprogramm.qss"));
     if (qss.open(QIODevice::ReadOnly))
         s.styleTemplate = QString::fromUtf8(qss.readAll());
 
@@ -384,4 +384,4 @@ Appearance appearanceFromName(const QString &name)
     return Appearance::System;
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

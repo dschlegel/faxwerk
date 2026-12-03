@@ -21,11 +21,11 @@ class QProgressDialog;
 class QPushButton;
 class QStackedWidget;
 
-namespace faxwerk {
+namespace faxprogramm {
 class FaxJob;
 }
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 class UpdateService;
 class ContactsPage;
@@ -125,4 +125,4 @@ private:
     SetupPage *m_setup = nullptr;
 };
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

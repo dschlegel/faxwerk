@@ -17,7 +17,7 @@
 #include <map>
 #include <memory>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 struct SipAccount
 {
@@ -92,14 +92,14 @@ public:
 signals:
     void resolved(const QHostAddress &server, const QHostAddress &local);
     void registered(int expires);
-    void registrationFailed(faxwerk::SipUserAgent::Failure failure, int statusCode, const QString &reason);
+    void registrationFailed(faxprogramm::SipUserAgent::Failure failure, int statusCode, const QString &reason);
     void unregistered();
 
     void callProgress(int statusCode, const QString &reason);
-    void callEstablished(const faxwerk::AudioEndpointInfo &remote);
-    void remoteMediaChanged(const faxwerk::AudioEndpointInfo &remote);
+    void callEstablished(const faxprogramm::AudioEndpointInfo &remote);
+    void remoteMediaChanged(const faxprogramm::AudioEndpointInfo &remote);
     void t38Rejected();
-    void callFailed(faxwerk::SipUserAgent::Failure failure, int statusCode, const QString &reason);
+    void callFailed(faxprogramm::SipUserAgent::Failure failure, int statusCode, const QString &reason);
     void callEnded(bool byRemote, const QString &reason);
 
     // Every datagram sent or received (for SIP traces).
@@ -215,6 +215,6 @@ private:
     int m_payloadType = kPayloadPcma;
 };
 
-} // namespace faxwerk
+} // namespace faxprogramm
 
-Q_DECLARE_METATYPE(faxwerk::AudioEndpointInfo)
+Q_DECLARE_METATYPE(faxprogramm::AudioEndpointInfo)

@@ -1,18 +1,19 @@
 // Desktop application.
 //
-//   faxwerk-gui [file.pdf ...]        (Faxwerk.app on macOS)
+//   faxprogramm-gui [file.pdf ...]        (FaxProgramm.app on macOS)
 
 #include "MainWindow.h"
 #include "Theme.h"
 #include "Widgets.h"
 
 #include "ProductInfo.h"
+#include "config/LegacyMigration.h"
 
 #include <QApplication>
 #include <QFileOpenEvent>
 #include <QPointer>
 
-using namespace faxwerk::gui;
+using namespace faxprogramm::gui;
 
 namespace {
 
@@ -56,9 +57,10 @@ private:
 int main(int argc, char **argv)
 {
     Application app(argc, argv);
-    QCoreApplication::setApplicationName(QStringLiteral(FAXWERK_PRODUCT_NAME));
-    QCoreApplication::setApplicationVersion(QStringLiteral(FAXWERK_VERSION));
-    QGuiApplication::setDesktopFileName(QStringLiteral("faxwerk"));
+    QCoreApplication::setApplicationName(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME));
+    QCoreApplication::setApplicationVersion(QStringLiteral(FAXPROGRAMM_VERSION));
+    faxprogramm::migrateLegacyData();
+    QGuiApplication::setDesktopFileName(QStringLiteral("faxprogramm"));
     QApplication::setWindowIcon(appIcon());
     applyTheme(app);
 

@@ -2,7 +2,7 @@
 
 #include <QtTest>
 
-using namespace faxwerk;
+using namespace faxprogramm;
 
 class TestHeaderText : public QObject
 {

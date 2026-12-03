@@ -1,6 +1,6 @@
 #include "LocationProbe.h"
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 namespace {
 
@@ -100,4 +100,4 @@ void LocationProbe::retire(SipUserAgent *agent, bool registered)
         agent->unregister();
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

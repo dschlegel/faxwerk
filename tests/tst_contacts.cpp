@@ -13,8 +13,8 @@
 #include <QTest>
 #include <QXmlStreamReader>
 
-using namespace faxwerk;
-using namespace faxwerk::gui;
+using namespace faxprogramm;
+using namespace faxprogramm::gui;
 
 namespace {
 
@@ -61,7 +61,7 @@ QHash<QString, QString> leaves(const QByteArray &xml)
 class MockTr064 : public QObject
 {
 public:
-    QString user = QStringLiteral("faxwerk");
+    QString user = QStringLiteral("faxprogramm");
     QString password = QStringLiteral("geheim");
     bool denyWrite = false;
     QMap<int, QByteArray> phonebooks{{0, kPhonebook0}, {1, kPhonebook1}};

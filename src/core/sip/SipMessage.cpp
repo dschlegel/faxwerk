@@ -3,7 +3,7 @@
 #include <QHash>
 #include <QRandomGenerator>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 namespace {
 
@@ -663,4 +663,4 @@ QString defaultReasonPhrase(int statusCode)
 }
 
 } // namespace sip
-} // namespace faxwerk
+} // namespace faxprogramm

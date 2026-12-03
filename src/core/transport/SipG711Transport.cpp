@@ -1,6 +1,6 @@
 #include "SipG711Transport.h"
 
-namespace faxwerk {
+namespace faxprogramm {
 
 namespace {
 
@@ -24,7 +24,7 @@ SipG711Transport::SipG711Transport(const Options &options, QObject *parent)
     : FaxTransport(parent)
     , m_options(options)
 {
-    qRegisterMetaType<faxwerk::FaxOutcome>();
+    qRegisterMetaType<faxprogramm::FaxOutcome>();
 
     m_ringTimer.setSingleShot(true);
     connect(&m_ringTimer, &QTimer::timeout, this, [this] {
@@ -298,4 +298,4 @@ void SipG711Transport::teardown()
     emit finished(*m_outcome);
 }
 
-} // namespace faxwerk
+} // namespace faxprogramm

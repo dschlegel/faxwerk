@@ -5,7 +5,7 @@
 #include <QCryptographicHash>
 #include <QRandomGenerator>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 namespace {
 
@@ -145,4 +145,4 @@ QString DigestAuth::authorize(const DigestChallenge &challenge, const QString &m
     return QStringLiteral("Digest ") + parts.join(QStringLiteral(", "));
 }
 
-} // namespace faxwerk
+} // namespace faxprogramm

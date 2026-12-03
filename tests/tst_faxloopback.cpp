@@ -9,7 +9,7 @@
 
 #include <array>
 
-using namespace faxwerk;
+using namespace faxprogramm;
 
 // Two FaxEngines exchange audio directly (no network, no real-time pacing).
 class TestFaxLoopback : public QObject

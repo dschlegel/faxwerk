@@ -3,7 +3,7 @@
 #include <QObject>
 #include <QString>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 // Looks for a new version of the application and installs it. One
 // implementation per kind of package:
@@ -19,7 +19,7 @@ public:
 
     // The service for this platform and package, or nullptr if the program
     // cannot update itself (e.g. Linux outside an AppImage, or the
-    // environment variable FAXWERK_NO_UPDATE_CHECK is set).
+    // environment variable FAXPROGRAMM_NO_UPDATE_CHECK is set).
     static UpdateService *create(QObject *parent = nullptr);
 
     virtual bool isBusy() const = 0;
@@ -48,4 +48,4 @@ signals:
     void updateFinished(bool ok, const QString &error);
 };
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

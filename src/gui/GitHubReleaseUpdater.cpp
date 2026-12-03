@@ -13,17 +13,17 @@
 #include <QStandardPaths>
 #include <QSysInfo>
 
-#ifndef FAXWERK_UPDATE_REPOSITORY
-#define FAXWERK_UPDATE_REPOSITORY ""
+#ifndef FAXPROGRAMM_UPDATE_REPOSITORY
+#define FAXPROGRAMM_UPDATE_REPOSITORY ""
 #endif
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 namespace {
 
 QString userAgent()
 {
-    return QStringLiteral("%1/%2").arg(QStringLiteral(FAXWERK_PRODUCT_NAME), QStringLiteral(FAXWERK_VERSION));
+    return QStringLiteral("%1/%2").arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME), QStringLiteral(FAXPROGRAMM_VERSION));
 }
 
 // "v1.2.3-beta" -> {1, 2, 3}; empty if it does not start with a number.
@@ -56,7 +56,7 @@ bool isDiskImage(const QString &file)
 } // namespace
 
 GitHubReleaseUpdater::GitHubReleaseUpdater(QObject *parent)
-    : GitHubReleaseUpdater(QStringLiteral(FAXWERK_UPDATE_REPOSITORY), QStringLiteral(FAXWERK_VERSION), parent)
+    : GitHubReleaseUpdater(QStringLiteral(FAXPROGRAMM_UPDATE_REPOSITORY), QStringLiteral(FAXPROGRAMM_VERSION), parent)
 {
 }
 
@@ -83,7 +83,7 @@ bool GitHubReleaseUpdater::isBusy() const
 
 bool GitHubReleaseUpdater::isSupported()
 {
-    return !QStringLiteral(FAXWERK_UPDATE_REPOSITORY).isEmpty() && !assetSuffixes().isEmpty();
+    return !QStringLiteral(FAXPROGRAMM_UPDATE_REPOSITORY).isEmpty() && !assetSuffixes().isEmpty();
 }
 
 QStringList GitHubReleaseUpdater::assetSuffixes()
@@ -214,7 +214,7 @@ void GitHubReleaseUpdater::startUpdate()
         return;
     }
     const QString dir = QDir(QStandardPaths::writableLocation(QStandardPaths::TempLocation))
-                            .filePath(QStringLiteral("%1-update").arg(QStringLiteral(FAXWERK_PRODUCT_NAME)));
+                            .filePath(QStringLiteral("%1-update").arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME)));
     if (!QDir().mkpath(dir)) {
         emit updateFinished(false, QStringLiteral("Der Ordner %1 kann nicht angelegt werden.").arg(dir));
         return;
@@ -343,7 +343,7 @@ QString GitHubReleaseUpdater::updateDescription() const
 
 QString GitHubReleaseUpdater::launchQuestion() const
 {
-    const QString product = QStringLiteral(FAXWERK_PRODUCT_NAME);
+    const QString product = QStringLiteral(FAXPROGRAMM_PRODUCT_NAME);
     if (isDiskImage(m_downloaded))
         return QStringLiteral("Die neue Version ist heruntergeladen. %1 jetzt beenden und das Disk-Image öffnen? "
                               "Ziehe %1 daraus in den Ordner „Programme“.")
@@ -353,4 +353,4 @@ QString GitHubReleaseUpdater::launchQuestion() const
         .arg(product);
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

@@ -1,18 +1,18 @@
-; Faxwerk configuration (QSettings INI format).
+; FaxProgramm configuration (QSettings INI format).
 ;
 ; Default location:
-;   Linux:   ~/.config/Faxwerk/faxwerk.ini
-;   macOS:   ~/.config/Faxwerk/faxwerk.ini
-;   Windows: %APPDATA%\Faxwerk\faxwerk.ini
+;   Linux:   ~/.config/FaxProgramm/faxprogramm.ini
+;   macOS:   ~/.config/FaxProgramm/faxprogramm.ini
+;   Windows: %APPDATA%\FaxProgramm\faxprogramm.ini
 ; or pass --config <file>. Command line options override these values.
 
 [sip]
 server=fritz.box
 port=5060
 ; domain=fritz.box
-user=faxwerk620
+user=faxprogramm620
 ; auth_user=
-; Prefer the FAXWERK_PASSWORD environment variable over storing it here.
+; Prefer the FAXPROGRAMM_PASSWORD environment variable over storing it here.
 ; The desktop app keeps the password in the system keychain instead and
 ; writes location=<id> to find it there.
 ; password=

@@ -2,13 +2,13 @@
 
 #include <QFileInfo>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 FaxJob::FaxJob(const FaxJobConfig &config, QObject *parent)
     : QObject(parent)
     , m_config(config)
 {
-    qRegisterMetaType<faxwerk::FaxOutcome>();
+    qRegisterMetaType<faxprogramm::FaxOutcome>();
     m_timeout.setSingleShot(true);
     connect(&m_timeout, &QTimer::timeout, this, [this] {
         m_timedOut = true;
@@ -116,4 +116,4 @@ void FaxJob::finish(const FaxOutcome &outcome)
     emit finished(outcome);
 }
 
-} // namespace faxwerk
+} // namespace faxprogramm

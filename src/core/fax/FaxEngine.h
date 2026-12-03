@@ -7,7 +7,7 @@
 
 struct fax_state_s; // spandsp, kept out of the public header
 
-namespace faxwerk {
+namespace faxprogramm {
 
 struct FaxOptions
 {
@@ -68,7 +68,7 @@ public:
 signals:
     void negotiated(int bitRate, bool ecm, const QString &remoteIdent);
     void pageTransferred(int pages, int pagesInFile);
-    void finished(const faxwerk::FaxResult &result);
+    void finished(const faxprogramm::FaxResult &result);
     void logMessage(const QString &message);
 
 private:
@@ -82,6 +82,6 @@ private:
     FaxResult m_result;
 };
 
-} // namespace faxwerk
+} // namespace faxprogramm
 
-Q_DECLARE_METATYPE(faxwerk::FaxResult)
+Q_DECLARE_METATYPE(faxprogramm::FaxResult)

@@ -9,7 +9,7 @@
 #include <QRegularExpression>
 #include <QTimer>
 
-namespace faxwerk::test {
+namespace faxprogramm::test {
 
 namespace {
 
@@ -440,4 +440,4 @@ void MockFritzBox::handleResponse(const SipMessage &response)
     error(QStringLiteral("unexpected response %1 %2").arg(response.statusCode()).arg(response.cseqMethod()));
 }
 
-} // namespace faxwerk::test
+} // namespace faxprogramm::test

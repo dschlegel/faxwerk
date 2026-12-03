@@ -11,7 +11,7 @@
 
 #include <memory>
 
-namespace faxwerk::test {
+namespace faxprogramm::test {
 
 // A tiny SIP registrar + user agent server on 127.0.0.1 that behaves like a
 // router answering a call with a fax machine:
@@ -27,7 +27,7 @@ class MockFritzBox : public QObject
 public:
     struct Options
     {
-        QString user = QStringLiteral("faxwerk");
+        QString user = QStringLiteral("faxprogramm");
         QString password = QStringLiteral("s3cret");
         QString realm = QStringLiteral("fritz.box");
         RtpSession::Options rtp;
@@ -107,4 +107,4 @@ private:
     FaxResult m_faxResult;
 };
 
-} // namespace faxwerk::test
+} // namespace faxprogramm::test

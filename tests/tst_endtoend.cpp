@@ -8,8 +8,8 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
-using namespace faxwerk;
-using namespace faxwerk::test;
+using namespace faxprogramm;
+using namespace faxprogramm::test;
 
 // Full pipeline against MockFritzBox on 127.0.0.1: PDF -> TIFF -> REGISTER
 // (401) -> INVITE (407) -> RTP/T.30 at an accelerated packet interval ->
@@ -48,15 +48,15 @@ FaxJobConfig TestEndToEnd::makeConfig(const MockFritzBox &mock, const QString &p
     FaxJobConfig config;
     config.sip.account.server = QStringLiteral("127.0.0.1");
     config.sip.account.serverPort = mock.port();
-    config.sip.account.user = QStringLiteral("faxwerk");
+    config.sip.account.user = QStringLiteral("faxprogramm");
     config.sip.account.password = password;
-    config.sip.account.userAgent = QStringLiteral("Faxwerk-Test");
+    config.sip.account.userAgent = QStringLiteral("FaxProgramm-Test");
     config.sip.rtp = m_fastRtp;
     config.sip.hangupDelayMs = 3000; // the mock hangs up first
     config.destination = QStringLiteral("0301234567");
     config.pdfFiles = {m_pdf};
     config.fax.stationId = QStringLiteral("+49 30 7654321");
-    config.fax.headerInfo = QStringLiteral("Faxwerk end-to-end test");
+    config.fax.headerInfo = QStringLiteral("FaxProgramm end-to-end test");
     config.timeoutSeconds = 150;
     return config;
 }

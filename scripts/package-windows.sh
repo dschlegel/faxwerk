@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Builds Faxwerk for Windows and packages it. Run it in an MSYS2 UCRT64 shell
+# Builds FaxProgramm for Windows and packages it. Run it in an MSYS2 UCRT64 shell
 # with these packages installed:
 #
 #   pacman -S --needed git make which diffutils autoconf automake libtool \
 #       mingw-w64-ucrt-x86_64-{toolchain,cmake,ninja,pkgconf,libtiff,qt6-base,qt6-pdf,qtkeychain-qt6}
 #
 # Output in out/:
-#   Faxwerk-<version>-windows-x64-setup.exe   installer (needs Inno Setup 6)
+#   FaxProgramm-<version>-windows-x64-setup.exe   installer (needs Inno Setup 6)
 # and the ready-to-run program folder in build/windows/dist.
 #
 # Environment:
-#   FAXWERK_VERSION  version in the file names (default: git describe)
+#   FAXPROGRAMM_VERSION  version in the file names (default: git describe)
 #   SKIP_TESTS=1     do not run ctest
 #   ISCC             path of the Inno Setup compiler (default: searched)
 #   OUT_DIR          output directory (default: out/)
@@ -27,7 +27,7 @@ if [ "${MSYSTEM:-}" != "UCRT64" ]; then
     exit 2
 fi
 
-VERSION="${FAXWERK_VERSION:-$(git -C "$REPO_DIR" describe --tags --always --dirty 2>/dev/null || echo dev)}"
+VERSION="${FAXPROGRAMM_VERSION:-$(git -C "$REPO_DIR" describe --tags --always --dirty 2>/dev/null || echo dev)}"
 VERSION="${VERSION#v}"
 # Windows file versions must be numeric.
 if [[ "$VERSION" =~ ^([0-9]+\.[0-9]+\.[0-9]+) ]]; then
@@ -43,7 +43,7 @@ export PATH="$SPANDSP_PREFIX/bin:$PATH"
 cmake -S "$REPO_DIR" -B "$WORK/build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_PREFIX_PATH="$SPANDSP_PREFIX" \
-    -DFAXWERK_KEYCHAIN=ON \
+    -DFAXPROGRAMM_KEYCHAIN=ON \
     -DCMAKE_INSTALL_PREFIX="$WORK/install"
 cmake --build "$WORK/build"
 if [ "${SKIP_TESTS:-0}" != "1" ]; then
@@ -54,11 +54,11 @@ fi
 rm -rf "$WORK/install" "$DIST"
 cmake --install "$WORK/build"
 mkdir -p "$DIST"
-cp "$WORK/install/bin/faxwerk-gui.exe" "$WORK/install/bin/faxwerk.exe" "$DIST/"
+cp "$WORK/install/bin/faxprogramm-gui.exe" "$WORK/install/bin/faxprogramm.exe" "$DIST/"
 
 WINDEPLOYQT="$(command -v windeployqt6 || command -v windeployqt)"
 "$WINDEPLOYQT" --release --no-translations --no-system-d3d-compiler --no-opengl-sw \
-    "$DIST/faxwerk-gui.exe" "$DIST/faxwerk.exe"
+    "$DIST/faxprogramm-gui.exe" "$DIST/faxprogramm.exe"
 
 # windeployqt only copies Qt. Add every other DLL the programs and plugins load
 # (MinGW runtime, spandsp, libtiff and their dependencies) until nothing is missing.
@@ -93,7 +93,7 @@ if [ -z "${ISCC:-}" ]; then
 fi
 
 mkdir -p "$OUT_DIR"
-OUTPUT_BASE="Faxwerk-$VERSION-windows-x64-setup"
+OUTPUT_BASE="FaxProgramm-$VERSION-windows-x64-setup"
 # MSYS2 would rewrite the /D options as paths.
 MSYS2_ARG_CONV_EXCL='*' "$ISCC" \
     "/DAppVersion=$VERSION" \
@@ -101,5 +101,5 @@ MSYS2_ARG_CONV_EXCL='*' "$ISCC" \
     "/DSourceDir=$(cygpath -w "$DIST")" \
     "/DOutputDir=$(cygpath -w "$OUT_DIR")" \
     "/DOutputBaseName=$OUTPUT_BASE" \
-    "$(cygpath -w "$REPO_DIR/packaging/windows/faxwerk.iss")"
+    "$(cygpath -w "$REPO_DIR/packaging/windows/faxprogramm.iss")"
 echo "Installer: $OUT_DIR/$OUTPUT_BASE.exe"

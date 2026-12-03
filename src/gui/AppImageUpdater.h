@@ -10,13 +10,13 @@ namespace appimage::update {
 class Updater;
 }
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 // Updates the running AppImage in place with libappimageupdate: reads the
 // update information embedded in the AppImage, compares the file with the
 // .zsync file of the latest release and downloads only the changed blocks.
 //
-// Only available in Linux builds with libappimageupdate (FAXWERK_APPIMAGEUPDATE)
+// Only available in Linux builds with libappimageupdate (FAXPROGRAMM_APPIMAGEUPDATE)
 // and only when the program runs from an AppImage ($APPIMAGE is set).
 // Everywhere else isSupported() is false and the other functions do nothing.
 class AppImageUpdater : public UpdateService
@@ -55,4 +55,4 @@ private:
     QString m_newPath;
 };
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

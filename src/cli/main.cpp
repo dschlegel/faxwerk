@@ -1,14 +1,15 @@
 // Command line front end.
 //
-//   faxwerk send --to <number> --pdf <file> [--pdf ...] [options]
-//   faxwerk register-test [options]
-//   faxwerk render --pdf <file> --out <file.tif> [--dither]
+//   faxprogramm send --to <number> --pdf <file> [--pdf ...] [options]
+//   faxprogramm register-test [options]
+//   faxprogramm render --pdf <file> --out <file.tif> [--dither]
 
 #include "ExitCodes.h"
 #include "ProductInfo.h"
 #include "Terminal.h"
 
 #include "FaxJob.h"
+#include "config/LegacyMigration.h"
 #include "config/PasswordStore.h"
 #include "document/FaxTiff.h"
 #include "document/PdfRasterizer.h"
@@ -26,8 +27,8 @@
 #include <cstdio>
 #include <memory>
 
-using namespace faxwerk;
-using namespace faxwerk::cli;
+using namespace faxprogramm;
+using namespace faxprogramm::cli;
 
 namespace {
 
@@ -79,7 +80,7 @@ struct SipOptionSet
     QCommandLineOption authUser{QStringList{QStringLiteral("auth-user")},
                                 QStringLiteral("Digest user name if different from --user."), QStringLiteral("name")};
     QCommandLineOption password{QStringList{QStringLiteral("password")},
-                                QStringLiteral("SIP password (prefer the FAXWERK_PASSWORD environment variable)."),
+                                QStringLiteral("SIP password (prefer the FAXPROGRAMM_PASSWORD environment variable)."),
                                 QStringLiteral("secret")};
     QCommandLineOption localPort{QStringList{QStringLiteral("local-port")},
                                  QStringLiteral("Local SIP UDP port (default: any)."), QStringLiteral("port")};
@@ -99,7 +100,7 @@ std::unique_ptr<QSettings> openSettings(const QCommandLineParser &parser, const 
     if (parser.isSet(opts.config))
         return std::make_unique<QSettings>(parser.value(opts.config), QSettings::IniFormat);
     return std::make_unique<QSettings>(QSettings::IniFormat, QSettings::UserScope,
-                                       QStringLiteral(FAXWERK_PRODUCT_NAME), QStringLiteral("faxwerk"));
+                                       QStringLiteral(FAXPROGRAMM_PRODUCT_NAME), QStringLiteral("faxprogramm"));
 }
 
 // The password the desktop app keeps in the keychain for the location that
@@ -140,7 +141,7 @@ bool buildAccount(const QCommandLineParser &parser, const SipOptionSet &opts, QS
     account->authUser = pick(opts.authUser, QStringLiteral("sip/auth_user"), QString());
     account->displayName = ini.value(QStringLiteral("sip/display_name")).toString();
     account->registerExpires = ini.value(QStringLiteral("sip/expires"), 600).toInt();
-    account->userAgent = QStringLiteral("%1/%2").arg(QStringLiteral(FAXWERK_PRODUCT_NAME), QStringLiteral(FAXWERK_VERSION));
+    account->userAgent = QStringLiteral("%1/%2").arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME), QStringLiteral(FAXPROGRAMM_VERSION));
 
     bool ok = false;
     account->serverPort = pickPort(opts.port, QStringLiteral("sip/port"), 5060, &ok);
@@ -156,8 +157,8 @@ bool buildAccount(const QCommandLineParser &parser, const SipOptionSet &opts, QS
 
     if (parser.isSet(opts.password))
         account->password = parser.value(opts.password);
-    else if (qEnvironmentVariableIsSet("FAXWERK_PASSWORD"))
-        account->password = qEnvironmentVariable("FAXWERK_PASSWORD");
+    else if (qEnvironmentVariableIsSet("FAXPROGRAMM_PASSWORD"))
+        account->password = qEnvironmentVariable("FAXPROGRAMM_PASSWORD");
     else
         account->password = ini.value(QStringLiteral("sip/password")).toString();
     if (account->password.isEmpty())
@@ -170,7 +171,7 @@ bool buildAccount(const QCommandLineParser &parser, const SipOptionSet &opts, QS
     if (account->password.isEmpty() && stdinIsTerminal())
         account->password = readPassword(QStringLiteral("SIP password for %1: ").arg(account->user));
     if (account->password.isEmpty()) {
-        *error = QStringLiteral("no SIP password given (FAXWERK_PASSWORD, --password, [sip] password= or the keychain)");
+        *error = QStringLiteral("no SIP password given (FAXPROGRAMM_PASSWORD, --password, [sip] password= or the keychain)");
         return false;
     }
     return true;
@@ -258,7 +259,7 @@ int runSend(const QStringList &arguments)
 
     auto ini = openSettings(parser, sipOpts);
     FaxJobConfig config;
-    config.productName = QStringLiteral(FAXWERK_PRODUCT_NAME);
+    config.productName = QStringLiteral(FAXPROGRAMM_PRODUCT_NAME);
     QString error;
     if (!buildAccount(parser, sipOpts, *ini, &config.sip.account, &error)) {
         printErr(QStringLiteral("error: %1").arg(error));
@@ -459,7 +460,7 @@ int runRender(const QStringList &arguments)
     options.mode = parser.isSet(dither) ? PdfRasterizer::Mode::Dither : PdfRasterizer::Mode::Threshold;
     QString error;
     const int pages = PdfRasterizer(options).rasterizeToTiff(parser.values(pdf), parser.value(out),
-                                                             QStringLiteral(FAXWERK_PRODUCT_NAME), &error);
+                                                             QStringLiteral(FAXPROGRAMM_PRODUCT_NAME), &error);
     if (pages < 0) {
         printErr(QStringLiteral("FAILED: %1").arg(error));
         return kExitDocument;
@@ -489,8 +490,9 @@ int main(int argc, char **argv)
         qputenv("QT_QPA_PLATFORM", "offscreen");
 #endif
     QGuiApplication app(argc, argv);
-    QCoreApplication::setApplicationName(QStringLiteral(FAXWERK_PRODUCT_NAME));
-    QCoreApplication::setApplicationVersion(QStringLiteral(FAXWERK_VERSION));
+    QCoreApplication::setApplicationName(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME));
+    QCoreApplication::setApplicationVersion(QStringLiteral(FAXPROGRAMM_VERSION));
+    faxprogramm::migrateLegacyData();
 
     QStringList args = QCoreApplication::arguments();
     if (args.size() < 2) {
@@ -503,10 +505,10 @@ int main(int argc, char **argv)
         return kExitOk;
     }
     if (command == QLatin1String("--version") || command == QLatin1String("-v")) {
-        printOut(QStringLiteral("%1 %2").arg(QStringLiteral(FAXWERK_PRODUCT_NAME), QStringLiteral(FAXWERK_VERSION)));
+        printOut(QStringLiteral("%1 %2").arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME), QStringLiteral(FAXPROGRAMM_VERSION)));
         return kExitOk;
     }
-    // Make "--help" output show "faxwerk send" etc.
+    // Make "--help" output show "faxprogramm send" etc.
     args[0] = QStringLiteral("%1 %2").arg(QFileInfo(args.at(0)).fileName(), command);
 
     if (command == QLatin1String("send"))

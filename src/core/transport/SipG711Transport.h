@@ -10,7 +10,7 @@
 #include <memory>
 #include <optional>
 
-namespace faxwerk {
+namespace faxprogramm {
 
 // Fax over SIP with G.711 audio: register as an IP phone, call the
 // destination and run the T.30 modem in software over RTP.
@@ -67,4 +67,4 @@ private:
     bool m_finishedEmitted = false;
 };
 
-} // namespace faxwerk
+} // namespace faxprogramm

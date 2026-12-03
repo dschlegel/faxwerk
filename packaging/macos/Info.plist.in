@@ -33,7 +33,7 @@
     <true/>
     <!-- macOS 15 and later ask before an app talks to devices in the LAN (the router). -->
     <key>NSLocalNetworkUsageDescription</key>
-    <string>Faxwerk meldet sich an Ihrem Router (z. B. der FRITZ!Box) als IP-Telefon an, um Faxe zu senden.</string>
+    <string>FaxProgramm meldet sich an Ihrem Router (z. B. der FRITZ!Box) als IP-Telefon an, um Faxe zu senden.</string>
     <key>CFBundleDocumentTypes</key>
     <array>
         <dict>

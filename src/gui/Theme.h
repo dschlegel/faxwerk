@@ -7,12 +7,12 @@
 class QApplication;
 class QWidget;
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 // Color roles of the interface in three sets: light, dark ("Aubergine": the
 // aubergine and lilac of the brand on dark, slightly violet surfaces) and high
 // contrast (white text on near black, bright lilac actions with dark text).
-// The values are in resources/colors.ini, one section per set; faxwerk.qss
+// The values are in resources/colors.ini, one section per set; faxprogramm.qss
 // and inline style sheets name them as @role (see themed()).
 struct ThemeColors
 {
@@ -83,4 +83,4 @@ void setAppearance(Appearance appearance);
 QString appearanceName(Appearance appearance); // "system", "light", "dark", "contrast"
 Appearance appearanceFromName(const QString &name);         // unknown: System
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

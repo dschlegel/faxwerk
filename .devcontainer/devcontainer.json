@@ -1,5 +1,5 @@
 {
-  "name": "Faxwerk (Ubuntu 24.04, Qt 6, spandsp)",
+  "name": "FaxProgramm (Ubuntu 24.04, Qt 6, spandsp)",
   "build": {
     "dockerfile": "Dockerfile",
     "context": "."

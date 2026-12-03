@@ -11,7 +11,7 @@
 
 
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 // The phonebooks of a FRITZ!Box over TR-064 (service X_AVM-DE_OnTel).
 //
@@ -44,7 +44,7 @@ public:
 
 signals:
     // error is a sentence for the user when ok is false.
-    void fetched(bool ok, const QList<faxwerk::gui::Contact> &contacts, const QString &error);
+    void fetched(bool ok, const QList<faxprogramm::gui::Contact> &contacts, const QString &error);
     void saved(bool ok, const QString &error);
 
 private:
@@ -75,4 +75,4 @@ private:
     QString m_number;
 };
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

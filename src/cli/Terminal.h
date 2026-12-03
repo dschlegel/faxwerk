@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace faxwerk::cli {
+namespace faxprogramm::cli {
 
 // True if stdin is an interactive terminal.
 bool stdinIsTerminal();
@@ -14,4 +14,4 @@ QString readPassword(const QString &prompt);
 void installInterruptHandler();
 bool interruptRequested();
 
-} // namespace faxwerk::cli
+} // namespace faxprogramm::cli

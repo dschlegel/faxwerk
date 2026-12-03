@@ -14,7 +14,7 @@
 #include <unistd.h>
 #endif
 
-namespace faxwerk::cli {
+namespace faxprogramm::cli {
 
 namespace {
 
@@ -76,4 +76,4 @@ bool interruptRequested()
     return g_interrupted.load();
 }
 
-} // namespace faxwerk::cli
+} // namespace faxprogramm::cli

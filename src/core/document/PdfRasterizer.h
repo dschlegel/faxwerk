@@ -7,7 +7,7 @@
 
 class QPdfDocument;
 
-namespace faxwerk {
+namespace faxprogramm {
 
 // Renders PDF pages into fax resolution bitmaps (QtPdf).
 //
@@ -48,4 +48,4 @@ private:
     Options m_options;
 };
 
-} // namespace faxwerk
+} // namespace faxprogramm

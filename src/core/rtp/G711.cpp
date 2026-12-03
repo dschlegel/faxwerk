@@ -1,6 +1,6 @@
 #include "G711.h"
 
-namespace faxwerk::g711 {
+namespace faxprogramm::g711 {
 
 namespace {
 
@@ -102,4 +102,4 @@ void decode(int payloadType, const std::uint8_t *in, std::int16_t *pcm, std::siz
     }
 }
 
-} // namespace faxwerk::g711
+} // namespace faxprogramm::g711

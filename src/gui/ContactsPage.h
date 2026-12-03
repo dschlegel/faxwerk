@@ -11,7 +11,7 @@ class QListWidget;
 class QPushButton;
 class QStackedWidget;
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 // The phonebooks of the routers: search, and an editor that saves new and
 // changed entries in the FRITZ!Box.
@@ -33,7 +33,7 @@ public:
     void showSaveResult(bool ok, const QString &message);
 
 signals:
-    void saveRequested(const faxwerk::gui::Contact &original, const QString &name, const QString &number);
+    void saveRequested(const faxprogramm::gui::Contact &original, const QString &name, const QString &number);
     void faxRequested(const QString &name, const QString &number);
     void refreshRequested();
     void settingsRequested();
@@ -67,4 +67,4 @@ private:
     QPushButton *m_fax = nullptr;
 };
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

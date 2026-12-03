@@ -5,9 +5,9 @@
 #include <QSignalSpy>
 #include <QtTest>
 
-using namespace faxwerk;
-using namespace faxwerk::gui;
-using namespace faxwerk::test;
+using namespace faxprogramm;
+using namespace faxprogramm::gui;
+using namespace faxprogramm::test;
 
 // LocationProbe against MockFritzBox instances on 127.0.0.1: it must pick the
 // first reachable location in list order and sign off again.
@@ -32,7 +32,7 @@ Location TestLocationProbe::location(const QString &name, quint16 port, const QS
     Location l = AppSettings::newLocation(name);
     l.server = QStringLiteral("127.0.0.1");
     l.port = port;
-    l.user = QStringLiteral("faxwerk");
+    l.user = QStringLiteral("faxprogramm");
     l.password = password;
     return l;
 }

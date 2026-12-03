@@ -30,7 +30,7 @@
 #include <QTimer>
 #include <QVBoxLayout>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 namespace {
 
@@ -69,7 +69,7 @@ MainWindow::MainWindow(QWidget *parent)
     , m_journal(Journal::defaultPath())
     , m_contacts(ContactStore::defaultPath())
 {
-    setWindowTitle(QStringLiteral(FAXWERK_PRODUCT_NAME));
+    setWindowTitle(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME));
     setWindowIcon(appIcon());
     setMinimumSize(720, 560);
     m_journal.load();
@@ -98,7 +98,7 @@ MainWindow::MainWindow(QWidget *parent)
     bar->setContentsMargins(24, 12, 24, 12);
     bar->setSpacing(10);
     bar->addWidget(new LogoMark(32));
-    m_productName = new QLabel(QStringLiteral(FAXWERK_PRODUCT_NAME));
+    m_productName = new QLabel(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME));
     m_productName->setObjectName(QStringLiteral("productName"));
     bar->addWidget(m_productName);
     bar->addSpacing(18);
@@ -568,7 +568,7 @@ void MainWindow::startJob(const Location &location)
     m_jobLocation = location;
 
     FaxJobConfig config;
-    config.productName = QStringLiteral(FAXWERK_PRODUCT_NAME);
+    config.productName = QStringLiteral(FAXPROGRAMM_PRODUCT_NAME);
     config.sip.account = m_settings.account(location);
     config.destination = normalizeNumber(m_lastRequest.destination);
     config.pdfFiles = m_lastRequest.documents;
@@ -689,7 +689,7 @@ void MainWindow::setUpMenus()
                                                           ? QKeySequence(Qt::CTRL | Qt::Key_Comma)
                                                           : QKeySequence(QKeySequence::Preferences),
               navigate(3), QAction::PreferencesRole);
-    addAction(file, QStringLiteral("%1 beenden").arg(QStringLiteral(FAXWERK_PRODUCT_NAME)), QKeySequence::Quit,
+    addAction(file, QStringLiteral("%1 beenden").arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME)), QKeySequence::Quit,
               [this] { close(); }, QAction::QuitRole);
 
     const QString pages[] = {QStringLiteral("Neues Fax"), QStringLiteral("Gesendet"), QStringLiteral("Kontakte"),
@@ -699,7 +699,7 @@ void MainWindow::setUpMenus()
     addAction(view, QStringLiteral("Standort erneut suchen"), QKeySequence::Refresh, [this] { refreshStatus(); });
 
     // Moved into the application menu on macOS.
-    addAction(file, QStringLiteral("Über %1").arg(QStringLiteral(FAXWERK_PRODUCT_NAME)), QKeySequence(),
+    addAction(file, QStringLiteral("Über %1").arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME)), QKeySequence(),
               [this] { showAbout(); }, QAction::AboutRole);
 }
 
@@ -717,9 +717,9 @@ void MainWindow::saveSettings(const AppSettings &settings)
 
 void MainWindow::showAbout()
 {
-    QMessageBox::about(this, QStringLiteral("Über %1").arg(QStringLiteral(FAXWERK_PRODUCT_NAME)),
+    QMessageBox::about(this, QStringLiteral("Über %1").arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME)),
                        QStringLiteral("<p><b>%1 %2</b></p><p>PDF-Dokumente als Fax über die FRITZ!Box senden.</p>")
-                           .arg(QStringLiteral(FAXWERK_PRODUCT_NAME), QStringLiteral(FAXWERK_VERSION)));
+                           .arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME), QStringLiteral(FAXPROGRAMM_VERSION)));
 }
 
 void MainWindow::setUpUpdates(QHBoxLayout *bar)
@@ -732,7 +732,7 @@ void MainWindow::setUpUpdates(QHBoxLayout *bar)
     m_updateChip = new QPushButton(QStringLiteral("Update verfügbar"));
     m_updateChip->setObjectName(QStringLiteral("updateChip"));
     m_updateChip->setToolTip(QStringLiteral("Neue Version von %1 herunterladen und installieren")
-                                 .arg(QStringLiteral(FAXWERK_PRODUCT_NAME)));
+                                 .arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME)));
     m_updateChip->hide();
     bar->insertWidget(bar->indexOf(m_statusChip), m_updateChip);
     connect(m_updateChip, &QPushButton::clicked, this, &MainWindow::installUpdate);
@@ -765,9 +765,9 @@ void MainWindow::installUpdate()
     }
     const QString version = m_updater->availableVersion();
     const QString headline = version.isEmpty()
-        ? QStringLiteral("Eine neue Version von %1 ist verfügbar.").arg(QStringLiteral(FAXWERK_PRODUCT_NAME))
+        ? QStringLiteral("Eine neue Version von %1 ist verfügbar.").arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME))
         : QStringLiteral("%1 %2 ist verfügbar (installiert: %3).")
-              .arg(QStringLiteral(FAXWERK_PRODUCT_NAME), version, QStringLiteral(FAXWERK_VERSION));
+              .arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME), version, QStringLiteral(FAXPROGRAMM_VERSION));
     const auto answer = QMessageBox::question(
         this, QStringLiteral("Update verfügbar"),
         QStringLiteral("%1 Jetzt herunterladen und installieren?\n\n%2").arg(headline, m_updater->updateDescription()),
@@ -863,7 +863,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
     const auto answer = QMessageBox::question(
         this, QStringLiteral("Fax wird gesendet"),
         QStringLiteral("Das Fax wird gerade gesendet. Abbrechen und %1 beenden?")
-            .arg(QStringLiteral(FAXWERK_PRODUCT_NAME)),
+            .arg(QStringLiteral(FAXPROGRAMM_PRODUCT_NAME)),
         QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
     event->ignore();
     if (answer == QMessageBox::Yes) {
@@ -878,4 +878,4 @@ void MainWindow::closeEvent(QCloseEvent *event)
     }
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

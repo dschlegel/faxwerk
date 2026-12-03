@@ -12,7 +12,7 @@
 #include <QStackedWidget>
 #include <QVBoxLayout>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 namespace {
 
@@ -74,8 +74,8 @@ ContactsPage::ContactsPage(QWidget *parent)
     emptyTitle->setProperty("role", QStringLiteral("sectionTitle"));
     emptyTitle->setAlignment(Qt::AlignHCenter);
     auto *emptyText = new QLabel(QStringLiteral(
-        "Faxwerk zeigt die Kontakte aus dem Telefonbuch Ihrer FRITZ!Box und schlägt sie beim Eintippen vor. "
-        "Neue und geänderte Kontakte speichert es dort. Dafür braucht Faxwerk einen FRITZ!Box-Benutzer."));
+        "FaxProgramm zeigt die Kontakte aus dem Telefonbuch Ihrer FRITZ!Box und schlägt sie beim Eintippen vor. "
+        "Neue und geänderte Kontakte speichert es dort. Dafür braucht FaxProgramm einen FRITZ!Box-Benutzer."));
     emptyText->setProperty("role", QStringLiteral("subtitle"));
     emptyText->setAlignment(Qt::AlignHCenter);
     emptyText->setWordWrap(true);
@@ -331,4 +331,4 @@ void ContactsPage::resizeEvent(QResizeEvent *event)
     QWidget::resizeEvent(event);
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

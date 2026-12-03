@@ -9,7 +9,7 @@
 
 class QVBoxLayout;
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 // The app mark: a rounded aubergine tile with a white sound wave.
 void paintLogo(QPainter &painter, const QRectF &rect);
@@ -107,4 +107,4 @@ private:
 // Re-polishes a widget after a dynamic property used by the style sheet changed.
 void setStyleProperty(QWidget *widget, const char *name, const QVariant &value);
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

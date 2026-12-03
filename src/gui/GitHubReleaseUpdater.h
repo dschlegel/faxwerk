@@ -14,14 +14,14 @@
 class QNetworkReply;
 class QSaveFile;
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 // Update for Windows and macOS: asks the GitHub API for the latest release of
-// the repository (FAXWERK_UPDATE_REPOSITORY, e.g. "dschlegel/faxwerk"),
+// the repository (FAXPROGRAMM_UPDATE_REPOSITORY, e.g. "dschlegel/faxprogramm"),
 // compares its tag (v1.2.3) with the version of this build and downloads the
 // installer of this platform from the release:
-//   Windows  Faxwerk-<version>-windows-x64-setup.exe
-//   macOS    Faxwerk-<version>-macos-<arch>.pkg (or the .dmg)
+//   Windows  FaxProgramm-<version>-windows-x64-setup.exe
+//   macOS    FaxProgramm-<version>-macos-<arch>.pkg (or the .dmg)
 // launchNewVersion() opens it; the installer replaces the installed copy.
 class GitHubReleaseUpdater : public UpdateService
 {
@@ -86,4 +86,4 @@ private:
     QString m_downloaded;
 };
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

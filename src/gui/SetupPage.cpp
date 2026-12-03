@@ -17,7 +17,7 @@
 #include <QStackedWidget>
 #include <QVBoxLayout>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 namespace {
 
@@ -56,7 +56,7 @@ QHBoxLayout *row(QLayout *a, QLayout *b)
 }
 
 const QString kLocationsHelp = QStringLiteral(
-    "<p style='line-height: 150%'>Faxwerk meldet sich wie ein IP-Telefon an. Legen Sie dafür in jeder "
+    "<p style='line-height: 150%'>FaxProgramm meldet sich wie ein IP-Telefon an. Legen Sie dafür in jeder "
     "FRITZ!Box einmal ein Gerät an:</p>"
     "<ol style='margin-left: -20px; line-height: 150%'>"
     "<li>Telefonie › Telefoniegeräte › Neues Gerät einrichten</li>"
@@ -64,12 +64,12 @@ const QString kLocationsHelp = QStringLiteral(
     "<li>Benutzername und ein starkes Kennwort vergeben</li>"
     "<li>Ausgehende Rufnummer für Faxe wählen, eingehende Nummern weglassen</li>"
     "</ol>"
-    "<p style='line-height: 150%'><b>Mehrere Standorte:</b> ein Standort pro FRITZ!Box. Faxwerk nimmt vor "
+    "<p style='line-height: 150%'><b>Mehrere Standorte:</b> ein Standort pro FRITZ!Box. FaxProgramm nimmt vor "
     "jedem Fax den ersten Standort, der erreichbar ist, zum Beispiel über das gerade verbundene VPN. Geben Sie "
     "jeder Box dafür ihre eigene Adresse (IP-Adresse statt fritz.box).</p>");
 
 const QString kPhonebookHelp = QStringLiteral(
-    "<p style='line-height: 150%'>Mit einem FRITZ!Box-Benutzer zeigt Faxwerk die Kontakte aus dem Telefonbuch "
+    "<p style='line-height: 150%'>Mit einem FRITZ!Box-Benutzer zeigt FaxProgramm die Kontakte aus dem Telefonbuch "
     "der Box, schlägt sie beim Eintippen vor und speichert neue und geänderte Kontakte dort. Das ist "
     "freiwillig.</p>"
     "<ol style='margin-left: -20px; line-height: 150%'>"
@@ -82,7 +82,7 @@ const QString kPhonebookHelp = QStringLiteral(
     "Anwendungen zulassen“ eingeschaltet sein (Standard).</p>");
 
 const QString kTransferHelp = QStringLiteral(
-    "<p style='line-height: 150%'>Bei automatischer Wahl prüft Faxwerk die Standorte in ihrer Reihenfolge und "
+    "<p style='line-height: 150%'>Bei automatischer Wahl prüft FaxProgramm die Standorte in ihrer Reihenfolge und "
     "sendet über den ersten, der antwortet. Ohne automatische Wahl wählen Sie den Standort beim Fax aus.</p>"
     "<p style='line-height: 150%'>Übertragen Faxe über Ihren Anschluss unzuverlässig, bleiben Sie bei "
     "9600 bit/s.</p>");
@@ -193,7 +193,7 @@ SetupPage::SetupPage(QWidget *parent)
     m_server->setPlaceholderText(QStringLiteral("fritz.box oder 192.168.10.1"));
     l->addLayout(row(field(QStringLiteral("Name"), m_name), field(QStringLiteral("Adresse der Box"), m_server)));
     m_user = new QLineEdit;
-    m_user->setPlaceholderText(QStringLiteral("z. B. faxwerk620"));
+    m_user->setPlaceholderText(QStringLiteral("z. B. faxprogramm620"));
     m_password = new QLineEdit;
     m_password->setEchoMode(QLineEdit::Password);
     l->addLayout(row(field(QStringLiteral("Benutzername"), m_user), field(QStringLiteral("Kennwort"), m_password)));
@@ -207,7 +207,7 @@ SetupPage::SetupPage(QWidget *parent)
                      field(QStringLiteral("Kennung (Faxnummer)"), m_ident)));
     auto *note = new QLabel(QStringLiteral(
         "Kopfzeile und Kennung stehen beim Empfänger auf jeder Seite. Das Kennwort wird in der "
-        "Faxwerk-Konfiguration auf diesem Computer gespeichert."));
+        "FaxProgramm-Konfiguration auf diesem Computer gespeichert."));
     note->setProperty("role", QStringLiteral("muted"));
     note->setWordWrap(true);
     l->addWidget(note);
@@ -248,14 +248,14 @@ SetupPage::SetupPage(QWidget *parent)
     bookLocationLayout->addLayout(field(QStringLiteral("Standort"), m_bookLocation));
     b->addWidget(m_bookLocationRow);
     m_bookUser = new QLineEdit;
-    m_bookUser->setPlaceholderText(QStringLiteral("z. B. faxwerk"));
+    m_bookUser->setPlaceholderText(QStringLiteral("z. B. faxprogramm"));
     m_bookPassword = new QLineEdit;
     m_bookPassword->setEchoMode(QLineEdit::Password);
     b->addLayout(row(field(QStringLiteral("FRITZ!Box-Benutzer"), m_bookUser),
                      field(QStringLiteral("Kennwort"), m_bookPassword)));
     auto *bookNote = new QLabel(QStringLiteral(
         "Nicht der Benutzername des IP-Telefons, sondern ein Benutzer, mit dem man sich an der FRITZ!Box "
-        "anmeldet. Leer lassen, wenn Faxwerk das Telefonbuch nicht verwenden soll."));
+        "anmeldet. Leer lassen, wenn FaxProgramm das Telefonbuch nicht verwenden soll."));
     bookNote->setProperty("role", QStringLiteral("muted"));
     bookNote->setWordWrap(true);
     b->addWidget(bookNote);
@@ -709,4 +709,4 @@ AppSettings SetupPage::collect()
     return settings;
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui

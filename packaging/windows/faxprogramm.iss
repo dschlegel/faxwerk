@@ -14,11 +14,11 @@
   #define OutputDir "..\..\out"
 #endif
 #ifndef OutputBaseName
-  #define OutputBaseName "Faxwerk-setup"
+  #define OutputBaseName "FaxProgramm-setup"
 #endif
 
-#define AppName "Faxwerk"
-#define AppExe "faxwerk-gui.exe"
+#define AppName "FaxProgramm"
+#define AppExe "faxprogramm-gui.exe"
 
 [Setup]
 AppId={{6D0B3C1E-5F27-4C8B-9A3E-2B7F4D1A8C55}
@@ -30,7 +30,7 @@ DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 UninstallDisplayIcon={app}\{#AppExe}
-SetupIconFile=faxwerk.ico
+SetupIconFile=faxprogramm.ico
 OutputDir={#OutputDir}
 OutputBaseFilename={#OutputBaseName}
 Compression=lzma2
@@ -58,18 +58,18 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopico
 
 [Registry]
 ; "Open with" for PDFs, without taking over the default PDF viewer.
-Root: HKA; Subkey: "Software\Classes\Faxwerk.pdf"; ValueType: string; ValueName: ""; ValueData: "PDF als Fax senden"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\Faxwerk.pdf\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#AppExe},0"
-Root: HKA; Subkey: "Software\Classes\Faxwerk.pdf\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
-Root: HKA; Subkey: "Software\Classes\.pdf\OpenWithProgids"; ValueType: string; ValueName: "Faxwerk.pdf"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\FaxProgramm.pdf"; ValueType: string; ValueName: ""; ValueData: "PDF als Fax senden"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\FaxProgramm.pdf\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#AppExe},0"
+Root: HKA; Subkey: "Software\Classes\FaxProgramm.pdf\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\.pdf\OpenWithProgids"; ValueType: string; ValueName: "FaxProgramm.pdf"; ValueData: ""; Flags: uninsdeletevalue
 Root: HKA; Subkey: "Software\Classes\Applications\{#AppExe}"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "{#AppName}"; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Classes\Applications\{#AppExe}\SupportedTypes"; ValueType: string; ValueName: ".pdf"; ValueData: ""
 
 [Run]
-; The router sends SIP requests and RTP audio to Faxwerk: allow them in private networks.
+; The router sends SIP requests and RTP audio to FaxProgramm: allow them in private networks.
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""{#AppName}"""; Flags: runhidden
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""{#AppName}"" dir=in action=allow protocol=UDP profile=private,domain program=""{app}\{#AppExe}"""; Flags: runhidden
-Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""{#AppName}"" dir=in action=allow protocol=UDP profile=private,domain program=""{app}\faxwerk.exe"""; Flags: runhidden
+Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""{#AppName}"" dir=in action=allow protocol=UDP profile=private,domain program=""{app}\faxprogramm.exe"""; Flags: runhidden
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]

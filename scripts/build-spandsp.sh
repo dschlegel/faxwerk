@@ -16,7 +16,7 @@ PREFIX="${1:-$REPO_DIR/build/spandsp/prefix}"
 REF="${SPANDSP_REF:-master}"
 SRC="$REPO_DIR/build/spandsp/src"
 
-if [ -f "$PREFIX/lib/pkgconfig/spandsp.pc" ] && [ "$(cat "$PREFIX/.faxwerk-ref" 2>/dev/null)" = "$REF" ]; then
+if [ -f "$PREFIX/lib/pkgconfig/spandsp.pc" ] && [ "$(cat "$PREFIX/.faxprogramm-ref" 2>/dev/null)" = "$REF" ]; then
     echo "spandsp $REF is already installed in $PREFIX"
     exit 0
 fi
@@ -70,5 +70,5 @@ autoreconf -fi
 ./configure --prefix="$PREFIX" --disable-static --enable-shared
 make -j"$JOBS" ${MAKE_ARGS[@]+"${MAKE_ARGS[@]}"}
 make install ${MAKE_ARGS[@]+"${MAKE_ARGS[@]}"}
-echo "$REF" > "$PREFIX/.faxwerk-ref"
+echo "$REF" > "$PREFIX/.faxprogramm-ref"
 echo "spandsp installed in $PREFIX"

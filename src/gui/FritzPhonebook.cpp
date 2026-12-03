@@ -7,7 +7,7 @@
 #include <QNetworkRequest>
 #include <QXmlStreamReader>
 
-namespace faxwerk::gui {
+namespace faxprogramm::gui {
 
 namespace {
 
@@ -271,4 +271,4 @@ void FritzPhonebook::fail(const QString &error)
         emit fetched(false, {}, error);
 }
 
-} // namespace faxwerk::gui
+} // namespace faxprogramm::gui
