@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(FaxProgramm
-    VERSION 0.1.0
+    VERSION 0.2.0
     DESCRIPTION "Send PDF documents as fax through a SIP-capable home router"
     LANGUAGES C CXX)
 
